@@ -77,8 +77,10 @@
         "href": "https://leggedrobotics.github.io/rl-blindloco/"
       },
       {
+        "src": "media/profile/anymal-matterhorn-navigation.jpg",
         "cols": 2,
         "rows": 1,
+        "position": "35% 60%",
         "caption": "Vision-language reasoning meets learned local navigation in the wild",
         "sub": "Science Robotics 2026",
         "href": "https://doi.org/10.1126/scirobotics.aee1549"
