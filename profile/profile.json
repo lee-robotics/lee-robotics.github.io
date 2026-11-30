@@ -81,13 +81,13 @@
         "cols": 2,
         "rows": 1,
         "position": "35% 60%",
-        "caption": "Vision-language reasoning meets learned local navigation in the wild",
+        "caption": "Autonomous hiking in the Alps",
         "sub": "Science Robotics 2026",
         "href": "https://doi.org/10.1126/scirobotics.aee1549"
       },
       {
         "src": "media/profile/anymal-field-monkeys.jpg",
-        "cols": 2,
+        "cols": 3,
         "rows": 1,
         "caption": "When monkeys meet an ANYmal robot in the wild",
         "sub": "In South Africa, bioRxiv 2024",
@@ -104,8 +104,9 @@
       },
       {
         "src": "media/profile/anymal-forest-hike.jpg",
-        "cols": 1,
+        "cols": 2,
         "rows": 1,
+        "hidden": true,
         "caption": "Hiking with ANYmal",
         "sub": "Science Robotics 2022",
         "href": "https://leggedrobotics.github.io/rl-perceptiveloco/",
