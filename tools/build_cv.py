@@ -25,7 +25,7 @@ def build_html(p):
     hide = set(p.get('hide') or []) | set(p.get('cvHide') or [])
     parts = []
     # Header
-    links = ' · '.join(f'<a href="{esc(l["href"])}">{esc(l["label"])}</a>' for l in p.get('links', []) if not l['href'].startswith('media/'))
+    links = ' · '.join(f'<a href="{esc(l["href"])}">{esc(l["label"])}</a>' for l in p.get('links', []) if not l['href'].startswith('media/'))  # cvOnly links are kept; the page skips them
     parts.append(f'''
 <header>
   <h1>{esc(p.get("name"))}</h1>

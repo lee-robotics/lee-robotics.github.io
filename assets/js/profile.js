@@ -70,7 +70,8 @@ function renderHead(profile) {
   if (profile.bio) body.appendChild(el('p', 'profile-bio', profile.bio));
   if (Array.isArray(profile.links) && profile.links.length) {
     const links = el('div', 'profile-links');
-    profile.links.forEach((item) => links.appendChild(externalLink(item.label, item.href)));
+    profile.links.filter((item) => item.cvOnly !== true)
+      .forEach((item) => links.appendChild(externalLink(item.label, item.href)));
     body.appendChild(links);
   }
   host.appendChild(body);

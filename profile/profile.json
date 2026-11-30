@@ -6,6 +6,11 @@
   "bio": "Robotics researcher and hands-on systems engineer, combining robot learning research with end-to-end development and real-world deployment. PhD from ETH Zurich’s Robotic Systems Lab, with a focus on legged robotics; now leading AI research for industrial robots at Neuromeka.",
   "links": [
     {
+      "label": "lee-robotics.github.io/profile.html",
+      "href": "https://lee-robotics.github.io/profile.html",
+      "cvOnly": true
+    },
+    {
       "label": "joonho.lee@neuromeka.com",
       "href": "mailto:joonho.lee@neuromeka.com"
     },
