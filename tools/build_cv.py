@@ -60,10 +60,12 @@ def build_html(p):
     def pub_rows(pubs):
         rows = ''
         for pub in pubs:
-            tail = ' · '.join(filter(None, [pub.get('cvVenue') or pub.get('venue'), pub.get('award')]))
+            paper = f' <a href="{esc(pub["cvLink"])}">[paper link]</a>' if pub.get('cvLink') else ''  # cvLink: paper link shown on the CV
+            venue = esc(pub.get('cvVenue') or pub.get('venue')) + paper
+            tail = ' · '.join(filter(None, [venue, esc(pub.get('award'))]))
             rows += (f'<div class="row"><div class="when">{esc(pub.get("year"))}</div><div>'
                      f'<div class="p">{esc(pub.get("title"))}</div><div class="s">{esc(pub.get("authors"))}</div>'
-                     f'<div class="s venue">{esc(tail)}</div></div></div>')
+                     f'<div class="s venue">{tail}</div></div></div>')
         return rows
 
     if 'publications' not in hide:

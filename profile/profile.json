@@ -179,6 +179,7 @@
       "award": "",
       "link": "https://doi.org/10.1126/scirobotics.aee1549",
       "project": "https://roam-hiking.github.io/",
+      "cvLink": "https://doi.org/10.1126/scirobotics.aee1549",
       "hidden": false
     },
     {
@@ -197,6 +198,7 @@
       "venue": "Submitted to ICRA 2027",
       "award": "",
       "link": "https://arxiv.org/abs/2610.02811",
+      "cvLink": "https://arxiv.org/abs/2610.02811",
       "project": "projects/reflex/",
       "hidden": false
     },
@@ -207,6 +209,7 @@
       "venue": "Nature Communications, accepted · arXiv:2604.22235",
       "award": "",
       "link": "https://arxiv.org/abs/2604.22235",
+      "cvLink": "https://arxiv.org/abs/2604.22235",
       "project": "projects/solder/",
       "hidden": false
     },
@@ -262,6 +265,7 @@
       "venue": "Science Robotics 9(89)",
       "award": "",
       "link": "https://doi.org/10.1126/scirobotics.adi9641",
+      "cvLink": "https://doi.org/10.1126/scirobotics.adi9641",
       "hidden": false
     },
     {
@@ -280,6 +284,7 @@
       "venue": "Science Robotics 7(62)",
       "award": "",
       "link": "https://leggedrobotics.github.io/rl-perceptiveloco/",
+      "cvLink": "https://doi.org/10.1126/scirobotics.abk2822",
       "hidden": false
     },
     {
@@ -298,6 +303,7 @@
       "venue": "Science Robotics 5(47)",
       "award": "IEEE RAS TC-MBOR Best Paper Award · Cover article",
       "link": "https://leggedrobotics.github.io/rl-blindloco/",
+      "cvLink": "https://doi.org/10.1126/scirobotics.abc5986",
       "hidden": false
     },
     {
@@ -307,6 +313,7 @@
       "venue": "Science Robotics 4(26)",
       "award": "",
       "link": "https://doi.org/10.1126/scirobotics.aau5872",
+      "cvLink": "https://doi.org/10.1126/scirobotics.aau5872",
       "hidden": false
     }
   ],
