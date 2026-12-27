@@ -1598,6 +1598,36 @@ a.student-name {
   color: var(--color-accent);
 }
 
+/* Under the links on every project page: the abstract in a hairline box,
+   then the lead video or figure. */
+.project-abstract {
+  margin-top: 6px;
+  border: 1px solid var(--color-line);
+}
+
+/* A heading for the outline, set as the box's label. */
+.project-abstract-title {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--color-accent);
+}
+
+.project-abstract p {
+  margin: 0;
+  padding: 16px 14px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.project-head > figure {
+  margin: 10px 0 0;
+}
+
 /* Sections: the site's section head (title left, link right, hairline). */
 .project-section {
   display: flex;

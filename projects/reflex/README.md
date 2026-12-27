@@ -24,7 +24,7 @@ Other settings control heading/caption sizes, paragraph gaps, section padding, c
 Examples:
 
 - Narrower prose: `--reading-width: 720px;`.
-- Larger body text and TL;DR: `--body-font-size: 18px;`.
+- Larger body text: `--body-font-size: 18px;`.
 - Serif typography: `--font-family: Georgia, 'Times New Roman', serif;`.
 - Less vertical space: `--line-height: 1.4;`.
 - Left alignment: `--text-align: left;`.
@@ -35,7 +35,7 @@ Reading width and font size are independent: by default prose fills the 960px co
 
 | File | Editable content |
 | --- | --- |
-| `content/overview.md` | Paper title, authors, TL;DR, collapsible abstract, video caption |
+| `content/overview.md` | Paper title, authors, abstract, video caption |
 | `content/motivation.md` | Motivation paragraphs, placeholder label, comparison text/captions |
 | `content/primitives.md` | Section introduction and all three interactive primitive descriptions |
 | `content/training.md` | Training text, pipeline descriptions, figure caption |
@@ -56,7 +56,7 @@ A blank line adds another paragraph in a body-text block.
 
 The supported Markdown subset is **bold**, *emphasis*, and `[link text](URL)`. Raw HTML is displayed as text, not executed. Lists, Markdown tables, and additional heading syntax are not supported inside blocks. Interactive primitive fields (`spring-*`, `plane-*`, `rail-*`) must be single-line **plain text**, so initial rendering and primitive switching stay consistent.
 
-The `abstract` block in `content/overview.md` appears in an “Abstract” disclosure before the overview video. It is collapsed by default and can be toggled by mouse or keyboard, without JavaScript.
+The `abstract` block in `content/overview.md` appears in the “Abstract” box before the overview video. The box is always open, as on the other project pages.
 
 The numerical results table, media paths, diagram drawings, and UI controls remain in `templates/sections/*.html` / `script.js`; these are layout/data edits rather than prose edits.
 

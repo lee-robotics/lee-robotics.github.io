@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Barlow+Condensed:wght@600&display=swap" />
   <!-- The ?v= query makes browsers refetch the stylesheets after an edit; bump it when they change. -->
-  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261021d" />
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261227c" />
   <link rel="stylesheet" href="styles.css?v=20261021d" />
 </head>
 <body>
@@ -41,7 +41,7 @@
 
   <nav class="project-nav" aria-label="Page sections">
     <div class="project-nav-inner">
-      <a href="#abstract" aria-current="location">Abstract</a>
+      <a href="#overview" aria-current="location">Overview</a>
       <a href="#summary">Summary</a>
       <a href="#framework">System</a>
       <a href="#deployment">Deployment</a>
@@ -53,27 +53,23 @@
   <main class="wrap wrap-project" id="main">
     <a class="post-back" href="../../index.html#research">← Research</a>
 
-    <header class="project-head" id="top">
+    <section id="overview" class="project-head" aria-labelledby="paper-title">
       <p class="kicker">Neuromeka AI Lab · Preprint 2026</p>
-      <h1>Learning-augmented robotic automation for real-world manufacturing</h1>
-      <p class="project-authors"><span>Yunho Kim<sup>*</sup></span><span>Van Quan Nguyen</span><span>Taewhan Kim</span><span>Young Jin Heo</span><span>Joonho Lee<sup>*</sup></span></p>
+      <h1 id="paper-title">Learning-augmented robotic automation for real-world manufacturing</h1>
+      <p class="project-authors"><span>Yunho Kim<sup>*</sup>, Van Quan Nguyen, Taewhan Kim, Young Jin Heo, Joonho Lee<sup>*</sup></span></p>
       <p class="project-affiliation">Neuromeka Co., Ltd., Seoul, Republic of Korea · <sup>*</sup> Corresponding authors: <a href="mailto:yunho.kim@neuromeka.com">yunho.kim@neuromeka.com</a>, <a href="mailto:joonho.lee@neuromeka.com">joonho.lee@neuromeka.com</a></p>
       <div class="project-links" aria-label="Paper links">
         <a class="project-link" href="https://arxiv.org/abs/2604.22235" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
         <a class="project-link" href="https://youtu.be/8Uu_UGyLyKY" target="_blank" rel="noopener noreferrer">Summary video ↗</a>
         <span class="project-status">Accepted at Nature Communications</span>
       </div>
-    </header>
-
-    <figure class="project-figure">
-      <img src="assets/teaser.webp" width="1800" height="991" fetchpriority="high" alt="Robotic motor production cell at the Neuromeka factory, with close-ups of worker interaction, cable insertion, and soldering." />
-    </figure>
-
-    <section id="abstract" class="project-section" aria-labelledby="abstract-title">
-      <div class="section-head"><h2 id="abstract-title">Abstract</h2></div>
-      <div class="prose">
+      <div id="abstract" class="project-abstract">
+        <h2 class="project-abstract-title">Abstract</h2>
         <p>Industrial robots are widely used in manufacturing, yet most manipulation still depends on fixed waypoint scripts that are brittle to environmental changes. Learning-based control offers a more adaptive alternative, but it remains unclear whether such methods, still mostly confined to laboratory demonstrations, can sustain hours of reliable operation, deliver consistent quality, and behave safely around people on a live production line. Here we present Learning-Augmented Robotic Automation, a hybrid system that integrates learned task controllers and a neural 3D safety monitor into conventional industrial workflows. It retains the core industrial automation backbone while introducing learning only where adaptability is needed. We deployed the system on an electric-motor production line to automate deformable cable insertion and soldering under real manufacturing constraints, a step previously performed manually by human workers. With less than 20 minutes of real-world data per task, the system operated continuously for 5 hours 10 minutes, producing 108 motors without physical fencing and achieving a 99.4% pass rate on product-level quality-control tests. It achieved near-human takt time with reduced cycle-time variability while consistently producing high-quality solder joints comparable to those of experienced operators. These results establish a practical pathway for extending industrial automation with learning-based methods.</p>
       </div>
+      <figure class="project-figure">
+        <img src="assets/teaser.webp" width="1800" height="991" fetchpriority="high" alt="Robotic motor production cell at the Neuromeka factory, with close-ups of worker interaction, cable insertion, and soldering." />
+      </figure>
     </section>
 
     <section id="summary" class="project-section" aria-labelledby="summary-title">
