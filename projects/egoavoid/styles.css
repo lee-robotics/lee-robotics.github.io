@@ -1,0 +1,266 @@
+/* EgoAvoid project page. Tokens, shell and the shared project-page furniture
+   come from ../../assets/css/styles.css; only page-specific rules live here. */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Terms that must not break at their hyphen. */
+.nowrap {
+  white-space: nowrap;
+}
+
+/* The footage is shot against black, so the frame is black until the poster arrives. */
+.video {
+  background: #000;
+}
+
+/* Frames for the clips that are not 16:9. */
+.video-square {
+  aspect-ratio: 1;
+}
+
+.video-wide {
+  aspect-ratio: 960 / 416;
+}
+
+.video-square video,
+.video-wide video {
+  object-fit: cover;
+}
+
+/* Square clip, the method in two sentences, and the key to the clip's
+   on-screen label. Wide: text and key share the column beside the clip. */
+.modes-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "clip text"
+    "clip key";
+  gap: 24px;
+}
+
+.modes-split > .video {
+  grid-area: clip;
+  align-self: center;
+}
+
+/* Text and key stay together when the clip is the taller side. */
+.modes-split > .prose {
+  grid-area: text;
+  align-self: end;
+}
+
+.modes-key {
+  grid-area: key;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* State graph: a node per mode (name, what it does, the viewpoints it uses)
+   and the two transitions between them. The nodes share their three rows
+   through subgrid so the rules inside them line up. */
+.mode-graph {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(56px, 0.5fr) minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+}
+
+/* --mode is the colour of the mode's label in the clip. */
+.mode-node {
+  --mode: var(--color-accent);
+  grid-row: 1 / span 3;
+  display: grid;
+  grid-template-rows: subgrid;
+  border: 1px solid var(--color-line);
+  border-top: 0;
+}
+
+.mode-node-reactive {
+  --mode: #c8232c;
+}
+
+.mode-node p {
+  margin: 0;
+}
+
+.mode-node-name {
+  padding: 7px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
+  background: var(--mode);
+}
+
+.mode-node-what {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--color-divider);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-secondary);
+}
+
+.mode-node-views {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 9px 12px 11px;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.mode-node-views li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Viewpoint icons: the head as a dot and the camera's field of view as a
+   shaded cone; Active View adds the arc it turns through. */
+.mode-node-views svg {
+  flex: none;
+  width: 32px;
+  height: 31px;
+  overflow: visible;
+}
+
+.mode-node-views svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.mode-node-views .head {
+  fill: var(--color-text);
+}
+
+.mode-node-views .fov {
+  fill: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  stroke: var(--color-accent);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.mode-node-views .turn {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Transitions: each arrow takes the colour of the mode it leads to. */
+.mode-edges {
+  grid-row: 1 / span 3;
+  display: grid;
+  grid-template-rows: 1fr auto auto 1fr;
+  row-gap: 7px;
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.mode-edges span:first-child {
+  align-self: end;
+}
+
+.mode-edge {
+  position: relative;
+  height: 1px;
+  background: currentColor;
+}
+
+.mode-edge::after {
+  content: '';
+  position: absolute;
+  top: -3.5px;
+  border: 4px solid transparent;
+}
+
+.mode-edge-out {
+  color: #c8232c;
+}
+
+.mode-edge-out::after {
+  right: 0;
+  border-right: 0;
+  border-left: 7px solid currentColor;
+}
+
+.mode-edge-back {
+  color: var(--color-accent);
+}
+
+.mode-edge-back::after {
+  left: 0;
+  border-left: 0;
+  border-right: 7px solid currentColor;
+}
+
+/* A square clip and a wide one side by side. The column widths are in the
+   ratio of the clips' aspect ratios (1 and 960/416), so both are equally tall. */
+.clip-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.3077fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.clip-row .project-figure {
+  gap: 8px;
+}
+
+/* Narrower: the text runs under the clip at full width and the key stays
+   beside the clip, which gives up some width to keep the key legible. */
+@media (max-width: 860px) {
+  .modes-split {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+    grid-template-areas:
+      "clip key"
+      "text text";
+  }
+
+  .modes-split > .prose {
+    align-self: start;
+  }
+
+  .modes-key {
+    align-self: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .modes-split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "clip"
+      "text"
+      "key";
+  }
+
+  .clip-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

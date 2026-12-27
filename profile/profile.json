@@ -184,6 +184,16 @@
     },
     {
       "year": 2026,
+      "title": "EgoAvoid: Learning to coordinate gaze and arm motion for safer humanoid manipulation",
+      "authors": "Geontae Park, Dongwoo Ko, Young Jin Heo, Wan Kyun Chung, Joonho Lee",
+      "venue": "Submitted to IEEE RA-L",
+      "award": "",
+      "link": "",
+      "project": "projects/egoavoid/",
+      "hidden": false
+    },
+    {
+      "year": 2026,
       "title": "Accurate pouring-based powder dispensing via world models",
       "authors": "Seungmin Son, Dongwoo Ko, Young Jin Heo, Wan Kyun Chung, Joonho Lee",
       "venue": "Manuscript under preparation",
@@ -318,6 +328,9 @@
     }
   ],
   "mentored": [
+    {
+      "title": "EgoAvoid: Learning to coordinate gaze and arm motion for safer humanoid manipulation"
+    },
     {
       "title": "Accurate pouring-based powder dispensing via world models"
     },

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EgoAvoid: Learning to Coordinate Gaze and Arm Motion for Safer Humanoid Manipulation · Neuromeka AI Lab</title>
+  <meta name="description" content="EgoAvoid combines a learned policy with model-based control so a humanoid robot coordinates gaze and arm motion to avoid static and moving obstacles, using a single head-mounted RGB-D camera." />
+  <link rel="icon" href="../../favicon.ico" />
+  <link rel="canonical" href="https://lee-robotics.github.io/projects/egoavoid/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="EgoAvoid: Learning to Coordinate Gaze and Arm Motion for Safer Humanoid Manipulation" />
+  <meta property="og:description" content="Reactive collision avoidance for humanoid manipulation with learned gaze and arm coordination, from one head-mounted RGB-D camera." />
+  <meta property="og:url" content="https://lee-robotics.github.io/projects/egoavoid/" />
+  <meta property="og:image" content="https://lee-robotics.github.io/projects/egoavoid/assets/egoavoid-og.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "EgoAvoid: Learning to Coordinate Gaze and Arm Motion for Safer Humanoid Manipulation",
+    "author": [
+      { "@type": "Person", "name": "Geontae Park" },
+      { "@type": "Person", "name": "Dongwoo Ko" },
+      { "@type": "Person", "name": "Young Jin Heo" },
+      { "@type": "Person", "name": "Wan Kyun Chung" },
+      { "@type": "Person", "name": "Joonho Lee", "url": "https://lee-robotics.github.io/profile.html" }
+    ],
+    "url": "https://lee-robotics.github.io/projects/egoavoid/"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Barlow+Condensed:wght@600&display=swap" />
+  <!-- The ?v= query makes browsers refetch the stylesheets after an edit; bump it when they change. -->
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261227c" />
+  <link rel="stylesheet" href="styles.css?v=20261227i" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <nav class="project-nav" aria-label="Page sections">
+    <div class="project-nav-inner">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#framework">Framework</a>
+      <a href="#results">Results</a>
+    </div>
+  </nav>
+
+  <main class="wrap wrap-project" id="main">
+    <a class="post-back" href="../../index.html#research">← Research</a>
+
+    <!-- Clips carry data-autoplay instead of the autoplay attribute: the script at the
+         bottom plays them only while they are on screen. -->
+    <section id="overview" class="project-head" aria-labelledby="paper-title">
+      <p class="kicker">Neuromeka AI Lab · 2026</p>
+      <h1 id="paper-title">EgoAvoid: Learning to Coordinate Gaze and Arm Motion for Safer Humanoid Manipulation</h1>
+      <p class="project-authors"><span>Geontae Park, Dongwoo Ko, Young Jin Heo, Wan Kyun Chung, Joonho Lee<sup>*</sup></span></p>
+      <p class="project-affiliation">Neuromeka · POSTECH · <sup>*</sup> Corresponding author: <a href="mailto:joonho.lee@neuromeka.com">joonho.lee@neuromeka.com</a></p>
+      <div class="project-links" aria-label="Paper links">
+        <span class="project-status">Submitted to IEEE RA-L</span>
+      </div>
+      <div id="abstract" class="project-abstract">
+        <h2 class="project-abstract-title">Abstract</h2>
+        <p>To perform manipulation tasks safely, humanoid robots must coordinate their gaze and arm movements to detect and avoid approaching obstacles. We present EgoAvoid, a framework that combines learned and model-based control for reactive collision avoidance using a single head-mounted RGB-D camera. During task tracking, a learned policy actively directs the robot’s gaze to monitor its surroundings. When a moving obstacle is detected, the same policy coordinates gaze and arm motion to avoid it until task tracking can resume. EgoAvoid predicts separate static and dynamic signed distance fields (SDFs) to retain previously observed static geometry across viewpoint changes while rapidly updating dynamic geometry. These fields guide both the learned policy and the model-based controller. Trained in simulation, our policy enabled a humanoid robot to complete manipulation tasks while avoiding obstacles in real time using only onboard sensing. Controlled experiments in simulation showed that learned viewpoint control improved obstacle visibility and reduced collision rates. With both static and dynamic obstacles, switching between task tracking and reactive avoidance enabled EgoAvoid to more than double the collision-free success rate of the best baseline (59.84% vs. 27.72%).</p>
+      </div>
+      <figure class="project-figure">
+        <div class="video">
+          <video data-autoplay muted loop playsinline controls preload="auto" width="1280" height="720" poster="assets/hero-poster.jpg" aria-label="A humanoid robot keeps working at a table while people reach in and move boxes through its workspace; it turns its head and moves its arms out of the way."><source src="assets/hero.mp4" type="video/mp4"></video>
+        </div>
+      </figure>
+    </section>
+
+    <section id="framework" class="project-section" aria-labelledby="framework-title">
+      <div class="section-head"><h2 id="framework-title">Framework</h2></div>
+      <div class="modes-split">
+        <div class="video video-square">
+          <video data-autoplay muted loop playsinline controls preload="none" width="720" height="720" poster="assets/operating-modes-poster.jpg" aria-label="The robot picks and places coloured cubes; a label in the corner switches between Task Mode and Reactive Mode, and between Task View and Active View, as obstacles are moved into its workspace."><source src="assets/operating-modes.mp4" type="video/mp4"></video>
+        </div>
+        <div class="prose">
+          <p>There is a trade-off between precise task tracking and reactive avoidance: evading an obstacle costs end-effector accuracy, and holding a target leaves no room to evade. EgoAvoid switches between the two: a learned policy steers only the gaze while the arms track precisely and takes over the arms when a moving obstacle approaches, with a model-based <span class="nowrap">CBF-QP</span> enforcing collision-avoidance and joint-limit constraints in both modes.</p>
+        </div>
+        <div class="modes-key">
+          <!-- State graph for the label in the clip: each node is a mode with the
+               viewpoints it uses, the arrows are the switch between the two. -->
+          <div class="mode-graph">
+            <div class="mode-node">
+              <p class="mode-node-name">Task Mode</p>
+              <p class="mode-node-what">Tracks targets, avoids static obstacles</p>
+              <ul class="mode-node-views" aria-label="Viewpoints">
+                <li>
+                  <svg viewBox="0 0 46 44" aria-hidden="true" focusable="false">
+                    <polygon class="fov" points="8,22 36.98,14.24 36.98,29.76" />
+                    <circle class="head" cx="8" cy="22" r="4" />
+                  </svg>
+                  Task View
+                </li>
+                <li>
+                  <svg viewBox="0 0 46 44" aria-hidden="true" focusable="false">
+                    <polygon class="fov" points="8,22 36.98,14.24 36.98,29.76" />
+                    <path class="turn" d="M39.4 10.58 39.79 5.1 44.55 7.85M39.79 5.1A36 36 0 0 1 39.79 38.9M39.4 33.42 39.79 38.9 44.55 36.15" />
+                    <circle class="head" cx="8" cy="22" r="4" />
+                  </svg>
+                  Active View
+                </li>
+              </ul>
+            </div>
+            <div class="mode-edges" aria-hidden="true">
+              <span>moving obstacle</span>
+              <i class="mode-edge mode-edge-out"></i>
+              <i class="mode-edge mode-edge-back"></i>
+              <span>clear</span>
+            </div>
+            <div class="mode-node mode-node-reactive">
+              <p class="mode-node-name">Reactive Mode</p>
+              <p class="mode-node-what">Avoids dynamic obstacles</p>
+              <ul class="mode-node-views" aria-label="Viewpoints">
+                <li>
+                  <svg viewBox="0 0 46 44" aria-hidden="true" focusable="false">
+                    <polygon class="fov" points="8,22 36.98,14.24 36.98,29.76" />
+                    <path class="turn" d="M39.4 10.58 39.79 5.1 44.55 7.85M39.79 5.1A36 36 0 0 1 39.79 38.9M39.4 33.42 39.79 38.9 44.55 36.15" />
+                    <circle class="head" cx="8" cy="22" r="4" />
+                  </svg>
+                  Active View
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p class="visually-hidden">The robot switches from Task Mode to Reactive Mode when a moving obstacle is detected, and back once it is clear.</p>
+          <p class="project-caption"><strong>Task View</strong>: predefined viewpoint. <strong>Active View</strong>: adapts to keep obstacles visible.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="project-section" aria-labelledby="results-title">
+      <div class="section-head"><h2 id="results-title">Real-world results</h2></div>
+      <div class="clip-row">
+        <figure class="project-figure">
+          <div class="video video-square">
+            <video data-autoplay muted loop playsinline controls preload="none" width="540" height="540" poster="assets/static-dynamic-poster.jpg" aria-label="The robot moves a cube from an orange crate past a black box on the table while a person reaches in and carries a panel through its workspace."><source src="assets/static-dynamic.mp4" type="video/mp4"></video>
+          </div>
+          <figcaption><strong>Static and dynamic obstacle avoidance</strong></figcaption>
+        </figure>
+        <figure class="project-figure">
+          <div class="video video-wide">
+            <video data-autoplay muted loop playsinline controls preload="none" width="960" height="416" poster="assets/cbf-self-collision-poster.jpg" aria-label="Left: visualisation of the robot's collision geometry. Right: the real robot crossing its arms in front of its torso without touching itself."><source src="assets/cbf-self-collision.mp4" type="video/mp4"></video>
+          </div>
+          <figcaption><strong>Constraints handled by <span class="nowrap">CBF-QP</span>:</strong> self-collision avoidance</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="../../assets/js/layout.js"></script>
+  <script>
+    // Highlight the section nav link for the section at the top of the viewport.
+    (() => {
+      const links = [...document.querySelectorAll('.project-nav a')];
+      const sections = links.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+      let queued = false;
+      function update() {
+        const threshold = window.innerHeight * 0.35;
+        let active = sections[0];
+        sections.forEach((section) => { if (section.getBoundingClientRect().top <= threshold) active = section; });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) active = sections[sections.length - 1];
+        links.forEach((link) => {
+          if (link.getAttribute('href') === `#${active.id}`) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        queued = false;
+      }
+      window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+
+    // Play the muted clips only while they are on screen. With reduced motion
+    // requested they stay on their posters until the visitor presses play.
+    (() => {
+      const clips = [...document.querySelectorAll('video[data-autoplay]')];
+      if (!clips.length || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) target.play().catch(() => {});
+          else target.pause();
+        });
+      }, { threshold: 0.25 });
+      clips.forEach((clip) => observer.observe(clip));
+    })();
+  </script>
+</body>
+</html>
