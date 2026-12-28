@@ -3,7 +3,6 @@
 import argparse
 import html
 from html.parser import HTMLParser
-import json
 from pathlib import Path
 import re
 import time
@@ -116,17 +115,6 @@ def render(template, fields):
             raise ValueError(f'Missing content key: {key}')
         return fields[key]
 
-    # The same source drives the initial Spring panel and subsequent tab changes.
-    primitive_data = {}
-    for name in ('spring', 'plane', 'rail'):
-        primitive_data[name] = {}
-        for field in ('tag', 'title', 'description', 'constraint', 'example', 'formula', 'accessible'):
-            value = get(f'primitives.{name}-{field}')
-            if '\n' in value or re.search(r'\*|\[[^]]+\]\(', value):
-                raise ValueError(f'primitives.{name}-{field}: use a single line of plain text')
-            primitive_data[name][field] = value
-    data = json.dumps(primitive_data, ensure_ascii=False).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
-
     # Resolve tokens in a single pass so literal {{braces}} in user text stay text.
     pattern = re.compile(PARAGRAPH.pattern + '|' + TOKEN.pattern)
     def replace(match):
@@ -139,8 +127,6 @@ def render(template, fields):
                 attributes = attrs if i == 0 else re.sub(r'\s+id="[^"]*"', '', attrs)
                 parts.append(f'<p{attributes}>{inline(paragraph)}</p>')
             return '\n'.join(parts)
-        if key == 'primitive-json':
-            return data
         value = get(key)
         if plain:
             return html.escape(' '.join(value.split()), quote=True)

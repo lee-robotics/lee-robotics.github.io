@@ -1,17 +1,23 @@
 {
   "heroImages": [
     {
-      "src": "media/hero/solder_line.jpg",
+      "src": "media/hero/solder_line_bright.jpg",
       "alt": "Robot performing precision soldering on a production line"
+    },
+    {
+      "src": "media/hero/powder.jpg",
+      "alt": "Robot arm pouring powder into a cup on a scale"
+    },
+    {
+      "src": "media/hero/insertion.jpg",
+      "alt": "Robot arm inserting a peg into a fixture plate"
     }
   ],
-  "heroIntervalMs": 6000,
   "heroCopyUrl": "content/hero.md",
   "aboutUrl": "content/about.md",
   "piCard": {
     "href": "profile.html",
-    "photo": "media/team_pic/joonho.jpeg",
-    "kicker": "Principal Investigator",
+    "photo": "media/team_pic/joonho_head.jpg",
     "name": "Dr. Joonho Lee",
     "cta": "PI profile →"
   },

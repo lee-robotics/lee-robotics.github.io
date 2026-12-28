@@ -4,8 +4,7 @@
 const sectionLinks = [...document.querySelectorAll('.section-nav .project-nav-inner > a')];
 const sections = sectionLinks.map(link => document.querySelector(link.getAttribute('href')));
 const subsectionMenus = sections.map((section, index) => {
-  const headings = [...section.querySelectorAll('h3[id], h4[id]')]
-    .filter(heading => !heading.closest('.insertion-videos'));
+  const headings = [...section.querySelectorAll('h3[id], h4[id]')];
   if (!headings.length) return null;
   const menu = document.createElement('div');
   menu.className = 'subsection-nav';
@@ -58,42 +57,9 @@ window.addEventListener('scroll', () => {
 window.addEventListener('resize', updateSection);
 updateSection();
 
-// Enhance each tolerance group with offset tabs comparing both methods together.
-for (const group of document.querySelectorAll('.insertion-videos')) {
-  const heading = group.querySelector('.tolerance-heading');
-  const methods = [...group.querySelectorAll('.insertion-video-grid')].map(grid => ({
-    grid,
-    heading: grid.previousElementSibling,
-    figures: [...grid.querySelectorAll('figure')]
-  }));
-  const tablist = document.createElement('div');
-  tablist.className = 'offset-tabs';
-  tablist.setAttribute('role', 'tablist');
-  tablist.setAttribute('aria-label', `Offsets for ${heading.textContent}`);
-  group.append(tablist);
-  const tabs = [], panels = [];
-  methods[0].figures.forEach((figure, index) => {
-    const tab = document.createElement('button');
-    tab.type = 'button';
-    tab.id = `${heading.id}-tab-${index}`;
-    tab.textContent = figure.querySelector('figcaption').textContent;
-    tab.setAttribute('role', 'tab');
-    const panel = document.createElement('div');
-    panel.id = `${heading.id}-panel-${index}`;
-    panel.className = 'insertion-columns offset-panel';
-    panel.setAttribute('role', 'tabpanel');
-    panel.setAttribute('aria-labelledby', tab.id);
-    panel.tabIndex = 0;
-    tab.setAttribute('aria-controls', panel.id);
-    for (const method of methods) {
-      const column = document.createElement('div');
-      column.className = 'insertion-column';
-      const label = document.createElement('p');
-      label.className = 'method-label';
-      label.textContent = method.heading.textContent;
-      column.append(label, method.figures[index]);
-      panel.append(column);
-    }
+/** Tabs select on click; the arrow, Home and End keys move between them. */
+function wireTabs(tabs, select) {
+  tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => select(index));
     tab.addEventListener('keydown', event => {
       let next;
@@ -106,72 +72,10 @@ for (const group of document.querySelectorAll('.insertion-videos')) {
       select(next);
       tabs[next].focus();
     });
-    tabs.push(tab);
-    panels.push(panel);
-    tablist.append(tab);
-    group.append(panel);
   });
-  function select(index) {
-    tabs.forEach((tab, i) => {
-      tab.setAttribute('aria-selected', String(i === index));
-      tab.tabIndex = i === index ? 0 : -1;
-      panels[i].hidden = i !== index;
-      if (i !== index) panels[i].querySelectorAll('video').forEach(video => video.pause());
-    });
-  }
-  methods.forEach(method => { method.heading.remove(); method.grid.remove(); });
-  select(0);
 }
 
-// Select a tolerance before choosing an offset within its comparison panel.
-const toleranceGroups = [...document.querySelectorAll('#peg-results > .insertion-videos')];
-if (toleranceGroups.length) {
-  const tablist = document.createElement('div');
-  tablist.className = 'offset-tabs tolerance-tabs';
-  tablist.setAttribute('role', 'tablist');
-  tablist.setAttribute('aria-label', 'Insertion tolerance');
-  toleranceGroups[0].before(tablist);
-  const tabs = toleranceGroups.map((group, index) => {
-    const heading = group.querySelector('.tolerance-heading');
-    const tab = document.createElement('button');
-    tab.type = 'button';
-    tab.id = `${heading.id}-selector`;
-    tab.textContent = heading.textContent.replace(' tolerance', '');
-    tab.setAttribute('role', 'tab');
-    group.id = `${heading.id}-videos`;
-    group.setAttribute('role', 'tabpanel');
-    group.setAttribute('aria-labelledby', tab.id);
-    group.tabIndex = 0;
-    tab.setAttribute('aria-controls', group.id);
-    heading.hidden = true;
-    tab.addEventListener('click', () => selectTolerance(index));
-    tab.addEventListener('keydown', event => {
-      let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = tabs.length - 1;
-      else return;
-      event.preventDefault();
-      selectTolerance(next);
-      tabs[next].focus();
-    });
-    tablist.append(tab);
-    return tab;
-  });
-  function selectTolerance(index) {
-    tabs.forEach((tab, i) => {
-      tab.setAttribute('aria-selected', String(i === index));
-      tab.tabIndex = i === index ? 0 : -1;
-      toleranceGroups[i].hidden = i !== index;
-      if (i !== index) toleranceGroups[i].querySelectorAll('video').forEach(video => video.pause());
-    });
-    updateSection();
-  }
-  selectTolerance(0);
-}
-
-// Hardware success counts have their own clearance selector, independent of video tabs.
+// The hardware results table has its own clearance selector, independent of the video's.
 for (const card of document.querySelectorAll('.insertion-success-card')) {
   const controls = card.querySelector('.insertion-success-controls');
   const tabs = [...card.querySelectorAll('[role="tab"]')];
@@ -185,20 +89,7 @@ for (const card of document.querySelectorAll('.insertion-success-card')) {
       panels[i].hidden = i !== index;
     });
   }
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectSuccessTable(index));
-    tab.addEventListener('keydown', event => {
-      let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = tabs.length - 1;
-      else return;
-      event.preventDefault();
-      selectSuccessTable(next);
-      tabs[next].focus();
-    });
-  });
+  wireTabs(tabs, selectSuccessTable);
   // The captions identify both tables when JavaScript is unavailable; tabs do so otherwise.
   card.querySelectorAll('caption').forEach(caption => { caption.hidden = true; });
   selectSuccessTable(0);
@@ -256,20 +147,7 @@ for (const card of document.querySelectorAll('.surface-plot-card')) {
       panels[i].hidden = i !== index;
     });
   }
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectTerrain(index));
-    tab.addEventListener('keydown', event => {
-      let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = tabs.length - 1;
-      else return;
-      event.preventDefault();
-      selectTerrain(next);
-      tabs[next].focus();
-    });
-  });
+  wireTabs(tabs, selectTerrain);
   selectTerrain(initial);
   controls.hidden = false;
 }
@@ -337,20 +215,7 @@ if (boxComparison) {
     }
     updatePlaybackButton();
   }
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectDepth(index));
-    tab.addEventListener('keydown', event => {
-      let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = tabs.length - 1;
-      else return;
-      event.preventDefault();
-      selectDepth(next);
-      tabs[next].focus();
-    });
-  });
+  wireTabs(tabs, selectDepth);
   playButton.addEventListener('click', () => {
     if (videos.every(video => !video.paused && !video.ended)) {
       playbackRequest++;
@@ -367,8 +232,8 @@ if (boxComparison) {
   controls.hidden = false;
 }
 
-// Show scrolling guidance only when a font-calibrated SVG is wider than its viewport.
-const svgScrollRegions = [...document.querySelectorAll('.svg-scroll[data-scroll-hint]')];
+// Show scrolling guidance only when a font-calibrated SVG, or the results table, is wider than its viewport.
+const svgScrollRegions = [...document.querySelectorAll('[data-scroll-hint]')];
 if (svgScrollRegions.length) {
   function updateSvgScrollHints() {
     for (const region of svgScrollRegions) {

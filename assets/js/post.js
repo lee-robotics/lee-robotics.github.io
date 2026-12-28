@@ -2,7 +2,10 @@
 // There was no design reference for this page; it follows the shared tokens.
 
 const postContainer = document.getElementById('post');
-const postFile = new URLSearchParams(window.location.search).get('file');
+// The file name comes from the URL and its markdown is rendered as HTML, so
+// only a markdown file directly under posts/ is accepted.
+const requestedFile = new URLSearchParams(window.location.search).get('file') || '';
+const postFile = /^posts\/[\w.-]+\.md$/.test(requestedFile) ? requestedFile : '';
 
 function buildPaper(post) {
   const paper = el('div', 'paper');
@@ -21,7 +24,9 @@ function buildPaper(post) {
     project.href = post.projectUrl;
     links.appendChild(project);
   }
-  if (post.publicationLink) appendInlineMarkdown(links, post.publicationLink);
+  // "Publication Link" may list several [Label](url) entries, comma-separated.
+  post.publicationLink.split(/\s*,\s*(?=\[)/).filter(Boolean)
+    .forEach((entry) => appendInlineMarkdown(links, entry));
   if (post.doi) links.appendChild(el('span', '', `DOI: ${post.doi}`));
   if (links.childNodes.length) paper.appendChild(links);
 

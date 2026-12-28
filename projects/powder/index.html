@@ -20,7 +20,7 @@
     "author": [
       { "@type": "Person", "name": "Seungmin Son" },
       { "@type": "Person", "name": "Dongwoo Ko" },
-      { "@type": "Person", "name": "Young Jin Heo" },
+      { "@type": "Person", "name": "Youngjin Heo" },
       { "@type": "Person", "name": "Wan Kyun Chung" },
       { "@type": "Person", "name": "Joonho Lee", "url": "https://lee-robotics.github.io/profile.html" }
     ],
@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Barlow+Condensed:wght@600&display=swap" />
   <!-- The ?v= query makes browsers refetch the stylesheets after an edit; bump it when they change. -->
-  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261227c" />
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261228a" />
   <link rel="stylesheet" href="styles.css?v=20261228e" />
 </head>
 <body>
@@ -52,7 +52,7 @@
     <section id="overview" class="project-head" aria-labelledby="paper-title">
       <p class="kicker">Neuromeka AI Lab · 2026</p>
       <h1 id="paper-title">Robotic Powder Pouring with a Learned World Model</h1>
-      <p class="project-authors"><span>Seungmin Son, Dongwoo Ko, Young Jin Heo, Wan Kyun Chung, Joonho Lee<sup>*</sup></span></p>
+      <p class="project-authors"><span>Seungmin Son, Dongwoo Ko, Youngjin Heo, Wan Kyun Chung, Joonho Lee<sup>*</sup></span></p>
       <p class="project-affiliation">Neuromeka · POSTECH · <sup>*</sup> Corresponding author: <a href="mailto:joonho.lee@neuromeka.com">joonho.lee@neuromeka.com</a></p>
       <div class="project-links" aria-label="Paper links">
         <span class="project-status">Submitted to IEEE T-ASE</span>
@@ -188,42 +188,6 @@
   <div id="siteFooter"></div>
 
   <script src="../../assets/js/layout.js"></script>
-  <script>
-    // Highlight the section nav link for the section at the top of the viewport.
-    (() => {
-      const links = [...document.querySelectorAll('.project-nav a')];
-      const sections = links.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
-      let queued = false;
-      function update() {
-        const threshold = window.innerHeight * 0.35;
-        let active = sections[0];
-        sections.forEach((section) => { if (section.getBoundingClientRect().top <= threshold) active = section; });
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) active = sections[sections.length - 1];
-        links.forEach((link) => {
-          if (link.getAttribute('href') === `#${active.id}`) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
-        queued = false;
-      }
-      window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-      window.addEventListener('resize', update);
-      update();
-    })();
-
-    // Play the muted clips only while they are on screen. With reduced motion
-    // requested they stay on their posters until the visitor presses play.
-    (() => {
-      const clips = [...document.querySelectorAll('video[data-autoplay]')];
-      if (!clips.length || !('IntersectionObserver' in window)) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(({ target, isIntersecting }) => {
-          if (isIntersecting) target.play().catch(() => {});
-          else target.pause();
-        });
-      }, { threshold: 0.25 });
-      clips.forEach((clip) => observer.observe(clip));
-    })();
-  </script>
+  <script src="../../assets/js/project.js"></script>
 </body>
 </html>

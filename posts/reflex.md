@@ -6,7 +6,7 @@ ProjectUrl: projects/reflex/
 Image: media/thumbnails/reflex.mp4
 ThumbnailPoster: media/thumbnails/reflex_poster.jpg
 Description: A proprioceptive reflex policy trained in simulation adapts robot motion to contact, regulating interaction forces while preserving task intent.
-Publication: Nguyen et al., Learning Reflexive Behavior for Contact-Rich Manipulation, arXiv (2026)
+Publication: Nguyen et al., Learning Reflexive Behavior for Contact-Rich Manipulation, Submitted to ICRA 2027 · arXiv:2610.02811
 Publication Link: [arXiv](https://arxiv.org/abs/2610.02811)
 ---
 

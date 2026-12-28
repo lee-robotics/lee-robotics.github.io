@@ -99,7 +99,7 @@ a { color: #0072ce; text-decoration: none; }
 header { border-bottom: 1px solid #ccc; padding-bottom: 6pt; margin-bottom: 8pt; }
 h1 { font-family: 'Barlow Condensed', 'Barlow', system-ui, sans-serif; font-weight: 600; font-size: 22pt; margin: 0; line-height: 1.05; }
 .role { color: #666; margin-top: 2pt; }
-.status { color: #2e8b57; font-weight: 500; margin-top: 1pt; }
+.status { color: #287a4c; font-weight: 500; margin-top: 1pt; }  /* --color-status in assets/css/styles.css */
 .bio { margin: 5pt 0 3pt; }
 .links { font-size: 9pt; }
 section { margin-top: 8pt; break-inside: auto; }

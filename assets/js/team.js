@@ -3,7 +3,7 @@
 //
 // Markdown schema
 //   # Group name            a section; the first one becomes the page heading
-//     Meta: Seoul           optional, shown at the right of the first section's heading
+//     Meta: Pangyo          optional, shown at the right of the first section's heading
 //     Contact: text         optional, the line beside an "Open positions" heading
 //     Hidden: true          optional, the whole section stays in the file but is not rendered
 //   ## Name                 a person (photo, name, links), or an opening in the
@@ -202,17 +202,16 @@ function buildPositionsSection(group) {
 function renderTeamPage(allGroups) {
   teamContent.innerHTML = '';
   const groups = allGroups.filter((group) => (group.meta.hidden || '').toLowerCase() !== 'true');
-  const peopleGroups = groups.filter((group) => group.name.toLowerCase() !== POSITIONS_GROUP);
-  const headcount = peopleGroups.reduce((total, group) => total + group.entries.length, 0);
+  const firstPeopleGroup = groups.find((group) => group.name.toLowerCase() !== POSITIONS_GROUP);
 
   groups.forEach((group) => {
     if (group.name.toLowerCase() === POSITIONS_GROUP) {
       teamContent.appendChild(buildPositionsSection(group));
       return;
     }
-    const isFirst = group === peopleGroups[0];
-    const metaText = isFirst && group.meta.meta
-      ? `${headcount} members · ${group.meta.meta}`
+    // The first block's heading carries that block's headcount and its Meta note.
+    const metaText = group === firstPeopleGroup && group.meta.meta
+      ? `${group.entries.length} members · ${group.meta.meta}`
       : '';
     teamContent.appendChild(buildPeopleSection(group, metaText));
   });

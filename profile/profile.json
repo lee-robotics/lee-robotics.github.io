@@ -31,7 +31,6 @@
     "mentored"
   ],
   "mosaic": {
-    "layout": "custom",
     "columns": 8,
     "rowHeight": 140,
     "tiles": [
@@ -186,7 +185,7 @@
     {
       "year": 2026,
       "title": "EgoAvoid: Reactive collision avoidance for humanoids",
-      "authors": "Geontae Park, Dongwoo Ko, Young Jin Heo, Wan Kyun Chung, Joonho Lee",
+      "authors": "Geontae Park, Dongwoo Ko, Youngjin Heo, Wan Kyun Chung, Joonho Lee",
       "venue": "Submitted to IEEE RA-L",
       "award": "",
       "link": "",
@@ -196,7 +195,7 @@
     {
       "year": 2026,
       "title": "Robotic powder pouring with a learned world model",
-      "authors": "Seungmin Son, Dongwoo Ko, Young Jin Heo, Wan Kyun Chung, Joonho Lee",
+      "authors": "Seungmin Son, Dongwoo Ko, Youngjin Heo, Wan Kyun Chung, Joonho Lee",
       "venue": "Submitted to IEEE T-ASE",
       "award": "",
       "link": "",
@@ -441,14 +440,14 @@
   ],
   "service": [
     {
-      "when": "2025 – 2026",
-      "title": "Area Chair",
-      "org": "Conference on Robot Learning (CoRL)"
-    },
-    {
       "when": "2026 – now",
       "title": "Associate Editor",
       "org": "IEEE Robotics and Automation Letters (RA-L)"
+    },
+    {
+      "when": "2025 – 2026",
+      "title": "Area Chair",
+      "org": "Conference on Robot Learning (CoRL)"
     },
     {
       "when": "2025",

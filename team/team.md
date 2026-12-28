@@ -1,5 +1,5 @@
 # Team
-Meta: Seoul
+Meta: Pangyo
 
 ## Joonho Lee
 Image: media/team_pic/joonho.jpeg

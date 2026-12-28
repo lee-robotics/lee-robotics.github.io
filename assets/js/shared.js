@@ -38,8 +38,8 @@ function metaKey(name) {
 
 /**
  * Parse a markdown file's front matter.
- * Supports YAML-style front matter (--- ... ---) or the legacy layout
- * (# Title followed by key: value lines).
+ * Supports YAML-style front matter (--- ... ---, the posts) or a heading
+ * followed by key: value lines (# Title, then Kicker: …, as in content/hero.md).
  * Returns { meta, body }.
  */
 function parseFrontMatter(markdown) {
@@ -86,12 +86,12 @@ function isVideoSource(path = '') {
 
 /** Normalise parsed front matter into the shape the renderers expect. */
 function buildPostData(meta = {}, link = '', fallbackThumbnail = '') {
-  const image = meta.thumbnailpath || meta.thumbnail || meta.image || meta.video || meta.videopath || '';
+  const image = meta.image || '';
   const poster = meta.thumbnailposter || '';
   return {
     title: meta.title || link,
     description: meta.description || '',
-    authors: meta.authors || meta.author || '',
+    authors: meta.author || '',
     date: meta.date || '',
     publication: meta.publication || '',
     publicationLink: meta.publicationlink || '',

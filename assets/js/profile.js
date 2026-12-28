@@ -2,20 +2,6 @@
 
 const PROFILE_URL = 'profile/profile.json';
 
-// Mosaic presets: [columns, rows] per tile on a 4-column grid.
-// "custom" takes each tile's own cols/rows from profile.json instead, on
-// mosaic.columns columns (default 4).
-// "grid" is the other exception: every tile is the same size on a grid of
-// `mosaic.columns` columns (default 3) with a fixed aspect ratio.
-const MOSAIC_LAYOUTS = {
-  custom: [[1, 1]],
-  grid: [[1, 1]],
-  hero: [[2, 2], [2, 1], [1, 1], [1, 1], [1, 1], [3, 1]],
-  even: [[2, 1], [2, 1], [2, 1], [2, 1], [2, 1], [2, 1]],
-  strip: [[1, 1], [1, 1], [1, 1], [1, 1], [2, 1], [2, 1]],
-  feature: [[4, 2], [1, 1], [1, 1], [1, 1], [1, 1], [4, 1]],
-};
-
 /** Whole sections listed in the top-level "hide" array are not rendered. */
 function sectionHidden(profile, key) {
   return Array.isArray(profile.hide) && profile.hide.includes(key);
@@ -79,39 +65,26 @@ function renderHead(profile) {
 
 // ---- Research mosaic --------------------------------------------------------
 
-let profileData = {};
-
-function renderMosaic(mosaic = {}) {
+function renderMosaic(profile) {
   const host = document.getElementById('profileMosaic');
   if (!host) return;
-  const tiles = sectionHidden(profileData, 'mosaic') ? [] : visible(mosaic.tiles);
+  const mosaic = profile.mosaic || {};
+  const tiles = sectionHidden(profile, 'mosaic') ? [] : visible(mosaic.tiles);
   if (!tiles.length) { host.hidden = true; return; }
 
-  const layout = MOSAIC_LAYOUTS[mosaic.layout] ? mosaic.layout : 'hero';
-  const spans = MOSAIC_LAYOUTS[layout];
-  if (layout === 'grid') {
-    host.classList.add('mosaic-grid');
-    host.style.setProperty('--mosaic-cols', String(Number(mosaic.columns) || 3));
-    host.style.setProperty('--mosaic-aspect', mosaic.aspect || '4 / 3');
-  } else {
-    if (layout === 'custom') host.style.setProperty('--mosaic-cols', String(Number(mosaic.columns) || 4));
-    const rowHeight = Number(mosaic.rowHeight) || 150;
-    host.style.setProperty('--mosaic-row', `${rowHeight}px`);
-    // Row height as a fraction of the 912px desktop content width, so narrow
-    // screens can scale the same layout down instead of restacking it.
-    host.style.setProperty('--mosaic-row-frac', String(rowHeight / 912));
-  }
+  // mosaic.columns columns of rows mosaic.rowHeight px high; each tile spans
+  // its own cols × rows. Phones show two equal columns instead (see the CSS).
+  host.style.setProperty('--mosaic-cols', String(Number(mosaic.columns) || 4));
+  host.style.setProperty('--mosaic-row', `${Number(mosaic.rowHeight) || 150}px`);
 
-  // A tile links to its paper: an explicit href, else the project link of the
+  // A tile links to its paper: an explicit href, else the link of the
   // publication with the same title.
   const linkFor = (tile) => tile.href
-    || (visible(profileData.publications).find((pub) => pub.title === tile.caption) || {}).link
+    || (visible(profile.publications).find((pub) => pub.title === tile.caption) || {}).link
     || '';
 
   tiles.forEach((tile, i) => {
-    const preset = spans[i % spans.length];
-    const cols = layout === 'custom' ? Number(tile.cols) || 1 : preset[0];
-    const rows = layout === 'custom' ? Number(tile.rows) || 1 : preset[1];
+    const cols = Number(tile.cols) || 1;
     const href = linkFor(tile);
     const cell = el(href ? 'a' : 'div', 'mosaic-tile');
     if (href) {
@@ -122,9 +95,9 @@ function renderMosaic(mosaic = {}) {
       }
       cell.setAttribute('aria-label', tile.caption || 'Paper');
     }
-    cell.style.gridColumn = `span ${cols}`;
-    cell.style.gridRow = `span ${rows}`;
-    cell.dataset.cols = String(cols);
+    cell.style.setProperty('--tile-cols', String(cols));
+    cell.style.setProperty('--tile-rows', String(Number(tile.rows) || 1));
+    cell.dataset.cols = String(cols); // one-column tiles get a smaller caption
 
     const media = createMediaElement({ src: tile.src, poster: tile.poster, alt: tile.caption || '' });
     if (media) {
@@ -133,8 +106,9 @@ function renderMosaic(mosaic = {}) {
       if (tile.fit) media.style.objectFit = tile.fit;
       if (tile.position) media.style.objectPosition = tile.position;
       cell.appendChild(media);
+    } else {
+      cell.appendChild(el('span', 'mosaic-placeholder', `Research image ${i + 1}`));
     }
-    else cell.appendChild(el('span', 'mosaic-placeholder', `Research image ${i + 1}`));
     if (tile.caption) {
       const caption = el('div', 'mosaic-caption');
       caption.appendChild(el('div', 'mosaic-caption-title', tile.caption));
@@ -256,6 +230,14 @@ function buildAuthors(authors, ownName) {
   return node;
 }
 
+/** What a paper link is called, from where it points. */
+function paperLinkLabel(href) {
+  if (/arxiv\.org/i.test(href)) return 'arXiv';
+  if (/biorxiv\.org/i.test(href)) return 'bioRxiv';
+  if (/\.github\.io/i.test(href)) return 'Project page →';
+  return 'Paper';
+}
+
 /** One publication row: year, title, authors, then venue, award and links. */
 function pubRow(pub, profile) {
   const row = el('div', 'pub-row');
@@ -267,9 +249,9 @@ function pubRow(pub, profile) {
   if (pub.venue) meta.appendChild(el('span', 'pub-venue', pub.venue));
   // Several distinctions are separated by " · ", e.g. "Best Paper Award · Cover article".
   if (pub.award) pub.award.split(' · ').forEach((a) => meta.appendChild(el('span', 'badge', a)));
-  // An in-site project page (projects/<name>/) comes before the paper link.
+  // The project page (in-site projects/<name>/, or the paper's own site) comes before the paper link.
   if (pub.project) meta.appendChild(externalLink('Project page →', pub.project));
-  if (pub.link) meta.appendChild(externalLink('Link', pub.link));
+  if (pub.link) meta.appendChild(externalLink(paperLinkLabel(pub.link), pub.link));
   body.appendChild(meta);
   row.appendChild(body);
   return row;
@@ -381,9 +363,8 @@ function renderTalks(profile) {
 
 fetchJson(PROFILE_URL)
   .then((profile) => {
-    profileData = profile;
     renderHead(profile);
-    renderMosaic(profile.mosaic);
+    renderMosaic(profile);
     renderCareer(profile);
     renderFundingAwards(profile);
     renderService(profile);

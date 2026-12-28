@@ -76,15 +76,19 @@ Contact-Guided Peg Insertion (Real)
 
 ## peg-description
 
-We then evaluated whether the reflex policy improves the performance of a learned high-level policy in peg-in-hole insertion. The results show that our method achieves higher success rates and shorter mean completion times in all reported comparisons across hole-position offsets and clearances.
+We then evaluated whether the reflex policy improves the performance of a learned high-level policy in peg-in-hole insertion. The results show that our method achieves higher success rates, shorter mean completion times, and lower estimated contact forces in all reported comparisons across hole-position offsets and clearances.
 
 ## table-heading
 
-Success rate
+Real-world peg insertion: success rate, completion time, and estimated contact force
 
 ## table-description
 
-Success rate and completion time comparison between IK and Ours in the peg-in-hole task. Completion times are mean ± SD over successful trials.
+Success rate, completion time, and estimated contact force for Ours and IK + PD in the real-world peg-in-hole task, with 50 trials per condition. Time is mean ± SD over successful trials. Force is the end-effector force estimated from joint-torque residuals. Bold marks the better value where both methods have one.
+
+## table-footnote
+
+Values are from the experiments reported in the paper at the time of submission. —: no value in the paper (no successful trials, or a condition it does not report).
 
 ## peg-video-heading
 

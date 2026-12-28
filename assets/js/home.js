@@ -1,9 +1,8 @@
-// home.js — home page: hero slider + about copy, PI card, and the research list.
+// home.js — home page: hero image bento + about copy, PI button, and the research list.
 // The team blocks further down the page are rendered by team.js.
 
 const DEFAULT_HERO_COPY_URL = 'content/hero.md';
 const DEFAULT_HERO_IMAGE = 'media/hero/eir_gemini.jpg';
-const DEFAULT_HERO_INTERVAL_MS = 6000;
 
 // ---- Hero copy and about text ----------------------------------------------
 
@@ -27,7 +26,7 @@ function renderAbout(url) {
     .catch(() => {});
 }
 
-// ---- Hero image slider ------------------------------------------------------
+// ---- Hero image bento -------------------------------------------------------
 
 /** Accepts {heroImages: [{src, alt}]} or the older single heroImage / heroImageAlt pair. */
 function resolveHeroImages(config) {
@@ -37,50 +36,22 @@ function resolveHeroImages(config) {
   return [{ src: config.heroImage || DEFAULT_HERO_IMAGE, alt: config.heroImageAlt || '' }];
 }
 
-function renderHeroSlider(images, intervalMs) {
-  const figure = document.getElementById('heroFigure');
-  const track = document.getElementById('heroTrack');
-  const dotsHost = document.getElementById('heroDots');
-  if (!figure || !track || !dotsHost) return;
-
-  track.innerHTML = '';
-  dotsHost.innerHTML = '';
-  images.forEach((item) => {
+/** The first image is the wide tile; each further one is a square tile beside it. */
+function renderHeroBento(images) {
+  const host = document.getElementById('heroBento');
+  if (!host) return;
+  host.innerHTML = '';
+  images.forEach((item, i) => {
     const img = document.createElement('img');
+    // Narrow screens hide all but the first image; lazy keeps those from loading there.
+    if (i > 0) img.loading = 'lazy';
     img.src = item.src;
     img.alt = item.alt || '';
-    track.appendChild(img);
+    host.appendChild(img);
   });
-
-  if (images.length <= 1) {
-    dotsHost.hidden = true;
-    return;
-  }
-
-  let index = 0;
-  let paused = false;
-  const dots = images.map((_, i) => {
-    const dot = el('button');
-    dot.type = 'button';
-    dot.setAttribute('aria-label', `Go to image ${i + 1}`);
-    dot.addEventListener('click', () => show(i));
-    dotsHost.appendChild(dot);
-    return dot;
-  });
-
-  function show(i) {
-    index = (i + images.length) % images.length;
-    track.style.transform = `translateX(${-index * 100}%)`;
-    dots.forEach((dot, j) => dot.setAttribute('aria-current', String(j === index)));
-  }
-
-  show(0);
-  figure.addEventListener('mouseenter', () => { paused = true; });
-  figure.addEventListener('mouseleave', () => { paused = false; });
-  setInterval(() => { if (!paused) show(index + 1); }, intervalMs);
 }
 
-// ---- PI card ----------------------------------------------------------------
+// ---- PI button --------------------------------------------------------------
 
 function renderPiCard(card) {
   const host = document.getElementById('piCard');
@@ -88,22 +59,15 @@ function renderPiCard(card) {
   host.innerHTML = '';
   host.href = card.href || 'profile.html';
 
-  const photo = el('div', 'pi-card-photo');
   if (card.photo) {
-    const img = document.createElement('img');
+    // Decorative: the name is right beside it.
+    const img = el('img', 'pi-card-photo');
     img.src = card.photo;
-    img.alt = card.name;
-    photo.appendChild(img);
+    img.alt = '';
+    host.appendChild(img);
   }
-  host.appendChild(photo);
-
-  const body = el('div', 'pi-card-body');
-  if (card.kicker) body.appendChild(el('div', 'pi-card-kicker', card.kicker));
-  body.appendChild(el('div', 'pi-card-name', card.name));
-  if (card.summary) body.appendChild(el('div', 'pi-card-summary', card.summary));
-  host.appendChild(body);
-
-  host.appendChild(el('div', 'pi-card-cta', card.cta || 'PI profile →'));
+  host.appendChild(el('span', 'pi-card-name', card.name));
+  host.appendChild(el('span', 'pi-card-cta', card.cta || 'PI profile →'));
   host.hidden = false;
 }
 
@@ -158,7 +122,7 @@ loadHomeConfig()
       : DEFAULT_HERO_COPY_URL;
     renderHeroCopy(heroCopyUrl);
     renderAbout(typeof config.aboutUrl === 'string' ? config.aboutUrl.trim() : '');
-    renderHeroSlider(resolveHeroImages(config), Number(config.heroIntervalMs) || DEFAULT_HERO_INTERVAL_MS);
+    renderHeroBento(resolveHeroImages(config));
     renderPiCard(config.piCard);
     return loadPosts(config.fallbackThumbnail || '');
   })

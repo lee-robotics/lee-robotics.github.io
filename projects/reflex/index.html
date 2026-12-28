@@ -17,10 +17,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Barlow+Condensed:wght@600&display=swap" />
   <!-- The ?v= query makes browsers refetch the stylesheets after an edit; bump it when they change. -->
-  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261227c" />
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261228a" />
   <link rel="stylesheet" href="theme.css?v=20261006b" />
-  <link rel="stylesheet" href="styles.css?v=20261227a" />
-  <script id="primitive-content" type="application/json">{"spring": {"tag": "ANCHORED MOTION", "title": "Spring constraint", "description": "The spring pulls the end-effector back toward a sampled anchor position. Displacement and velocity determine the restoring force.", "constraint": "Displacement from a point", "example": "Like moving against an elastic tether.", "formula": "F = k(xₐ − x) − bẋ", "accessible": "Spring: displacement from an anchor creates a restoring force."}, "plane": {"tag": "SURFACE CONTACT", "title": "Plane constraint", "description": "The plane pushes back only when the end-effector penetrates it. Force acts along the surface normal, leaving motion across the surface free.", "constraint": "One direction, on contact", "example": "Like wiping or following a surface.", "formula": "f = −kd − bvₙ, when d \u003c 0", "accessible": "Plane: a surface resists penetration in its normal direction, while tangential motion is free."}, "rail": {"tag": "GUIDED MOTION", "title": "Rail constraint", "description": "The rail pulls the end-effector toward a fixed line. It constrains two translational directions while leaving motion along the rail free.", "constraint": "Two directions, perpendicular to a line", "example": "Like a peg guided inside a bore.", "formula": "f = kd + bv, toward the rail", "accessible": "Rail: restoring force points toward a line, while motion along that line remains free."}}</script>
+  <link rel="stylesheet" href="styles.css?v=20261228a" />
   <script src="script.js" defer></script>
   <script src="assets/vendor/three.min.js" defer></script>
   <script src="primitive-viewer.js" defer></script>
@@ -43,13 +42,14 @@
     <a class="post-back" href="../../index.html#research">← Research</a>
 
 <section id="overview" data-nav="Overview" class="project-head" aria-labelledby="paper-title">
-  <p class="kicker">Neuromeka AI Lab · Preprint 2026</p>
+  <p class="kicker">Neuromeka AI Lab · 2026</p>
   <h1 id="paper-title">Learning Reflexive Behavior for Contact-Rich Manipulation</h1>
   <p class="project-authors"><span>Quan Nguyen, Yunho Kim, Joonho Lee<sup>*</sup></span></p>
   <p class="project-affiliation">Neuromeka Co., Ltd., Seoul, Republic of Korea · <sup>*</sup> Corresponding author: <a href="mailto:joonho.lee@neuromeka.com">joonho.lee@neuromeka.com</a></p>
   <div class="project-links" aria-label="Paper links">
     <a class="project-link" href="https://arxiv.org/abs/2610.02811" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
     <a class="project-link" href="#bibtex">BibTeX</a>
+    <span class="project-status">Submitted to ICRA 2027</span>
   </div>
   <div id="abstract" class="project-abstract">
     <h2 class="project-abstract-title">Abstract</h2>
@@ -177,10 +177,10 @@
     <noscript><p class="box-video-instructions">Showing 7.5 cm penetration depth. Enable JavaScript to choose another depth and use shared playback.</p></noscript>
   </section>
   <section id="peg-results" class="result-subsection" aria-label="Peg insertion results">
-    <div class="result-summary"><p>We then evaluated whether the reflex policy improves the performance of a learned high-level policy in peg-in-hole insertion. The results show that our method achieves higher success rates and shorter mean completion times in all reported comparisons across hole-position offsets and clearances.</p></div>
+    <div class="result-summary"><p>We then evaluated whether the reflex policy improves the performance of a learned high-level policy in peg-in-hole insertion. The results show that our method achieves higher success rates, shorter mean completion times, and lower estimated contact forces in all reported comparisons across hole-position offsets and clearances.</p></div>
     <div class="results-table-block insertion-success-card" id="insertion-success" role="group" aria-labelledby="insertion-success-title">
-      <p class="sr-only" id="insertion-success-title">Success rate</p>
-      <p class="success-rate-description">Success rate and completion time comparison between IK and Ours in the peg-in-hole task. Completion times are mean ± SD over successful trials.</p>
+      <p class="sr-only" id="insertion-success-title">Real-world peg insertion: success rate, completion time, and estimated contact force</p>
+      <p class="success-rate-description">Success rate, completion time, and estimated contact force for Ours and IK + PD in the real-world peg-in-hole task, with 50 trials per condition. Time is mean ± SD over successful trials. Force is the end-effector force estimated from joint-torque residuals. Bold marks the better value where both methods have one.</p>
       <div class="insertion-success-controls" hidden>
         <p class="success-clearance-label" id="success-clearance-label"><strong>Hole clearance</strong></p>
         <div class="offset-tabs success-clearance-tabs" role="tablist" aria-labelledby="success-clearance-label">
@@ -188,43 +188,42 @@
           <button type="button" role="tab" id="success-clearance-01" aria-controls="success-panel-01" aria-selected="false" tabindex="-1">0.1 mm</button>
         </div>
       </div>
-      <div class="insertion-success-panel" id="success-panel-002" role="tabpanel" aria-labelledby="success-clearance-002" tabindex="0">
-        <table class="success-rate-table" aria-labelledby="insertion-success-title success-clearance-002">
+      <p class="svg-scroll-hint" id="success-scroll-hint-002" hidden>Scroll horizontally to see the full table.</p>
+      <div class="insertion-success-panel" id="success-panel-002" role="tabpanel" aria-labelledby="success-clearance-002" tabindex="0" data-scroll-hint="success-scroll-hint-002">
+        <table class="success-rate-table method-comparison" aria-labelledby="insertion-success-title success-clearance-002">
           <caption>0.02 mm clearance</caption>
-          <colgroup><col class="success-offset-column"></colgroup>
-          <colgroup><col class="success-count-column"><col class="success-time-column"></colgroup>
-          <colgroup><col class="success-count-column"><col class="success-time-column"></colgroup>
+          <colgroup></colgroup><colgroup span="3"></colgroup><colgroup span="3"></colgroup>
           <thead>
-            <tr><th scope="col" rowspan="2">Hole-position offset</th><th scope="colgroup" colspan="2">Ours</th><th scope="colgroup" colspan="2">IK + PD</th></tr>
-            <tr><th scope="col">Success rate</th><th scope="col">Completion time (s)</th><th scope="col">Success rate</th><th scope="col">Completion time (s)</th></tr>
+            <tr><th scope="col" rowspan="2">Hole-position offset</th><th scope="colgroup" colspan="3">Ours</th><th scope="colgroup" colspan="3">IK + PD</th></tr>
+            <tr><th scope="col">Success</th><th scope="col">Time (s)</th><th scope="col">Est. force (N)<br>mean / peak</th><th scope="col">Success</th><th scope="col">Time (s)</th><th scope="col">Est. force (N)<br>mean / peak</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">0 mm</th><td class="highlight">49/50</td><td class="highlight">12.02 ± 6.11</td><td>41/50</td><td>19.11 ± 5.65</td></tr>
-            <tr><th scope="row">2 mm</th><td class="highlight">50/50</td><td class="highlight">11.98 ± 6.18</td><td>27/50</td><td>18.42 ± 6.76</td></tr>
-            <tr><th scope="row">5 mm</th><td class="highlight">50/50</td><td class="highlight">12.48 ± 6.30</td><td>27/50</td><td>14.47 ± 7.87</td></tr>
-            <tr><th scope="row">9 mm</th><td class="highlight">39/50</td><td class="highlight">11.80 ± 7.56</td><td>11/50</td><td>15.89 ± 8.03</td></tr>
+            <tr><th scope="row">0 mm</th><td class="highlight">29/50 (58%)</td><td class="highlight">10.47 ± 4.40</td><td class="highlight">7.41 / 34.01</td><td>11/50 (22%)</td><td>12.43 ± 5.29</td><td>18.86 / 54.37</td></tr>
+            <tr><th scope="row">2 mm</th><td class="highlight">28/50 (56%)</td><td class="highlight">11.22 ± 5.21</td><td class="highlight">7.63 / 32.72</td><td>9/50 (18%)</td><td>12.90 ± 3.32</td><td>17.43 / 73.94</td></tr>
+            <tr><th scope="row">5 mm</th><td class="highlight">18/50 (36%)</td><td>11.11 ± 5.37</td><td>6.81 / 40.01</td><td>0/50 (0%)</td><td>—</td><td>—</td></tr>
+            <tr><th scope="row">9 mm</th><td>21/50 (42%)</td><td>10.37 ± 4.74</td><td>6.33 / 32.92</td><td>—</td><td>—</td><td>—</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="insertion-success-panel" id="success-panel-01" role="tabpanel" aria-labelledby="success-clearance-01" tabindex="0">
-        <table class="success-rate-table" aria-labelledby="insertion-success-title success-clearance-01">
+      <p class="svg-scroll-hint" id="success-scroll-hint-01" hidden>Scroll horizontally to see the full table.</p>
+      <div class="insertion-success-panel" id="success-panel-01" role="tabpanel" aria-labelledby="success-clearance-01" tabindex="0" data-scroll-hint="success-scroll-hint-01">
+        <table class="success-rate-table method-comparison" aria-labelledby="insertion-success-title success-clearance-01">
           <caption>0.1 mm clearance</caption>
-          <colgroup><col class="success-offset-column"></colgroup>
-          <colgroup><col class="success-count-column"><col class="success-time-column"></colgroup>
-          <colgroup><col class="success-count-column"><col class="success-time-column"></colgroup>
+          <colgroup></colgroup><colgroup span="3"></colgroup><colgroup span="3"></colgroup>
           <thead>
-            <tr><th scope="col" rowspan="2">Hole-position offset</th><th scope="colgroup" colspan="2">Ours</th><th scope="colgroup" colspan="2">IK + PD</th></tr>
-            <tr><th scope="col">Success rate</th><th scope="col">Completion time (s)</th><th scope="col">Success rate</th><th scope="col">Completion time (s)</th></tr>
+            <tr><th scope="col" rowspan="2">Hole-position offset</th><th scope="colgroup" colspan="3">Ours</th><th scope="colgroup" colspan="3">IK + PD</th></tr>
+            <tr><th scope="col">Success</th><th scope="col">Time (s)</th><th scope="col">Est. force (N)<br>mean / peak</th><th scope="col">Success</th><th scope="col">Time (s)</th><th scope="col">Est. force (N)<br>mean / peak</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">0 mm</th><td class="highlight">50/50</td><td class="highlight">5.04 ± 2.34</td><td class="highlight">50/50</td><td>9.12 ± 5.75</td></tr>
-            <tr><th scope="row">2 mm</th><td class="highlight">50/50</td><td class="highlight">6.08 ± 4.40</td><td>44/50</td><td>10.86 ± 5.96</td></tr>
-            <tr><th scope="row">5 mm</th><td class="highlight">47/50</td><td class="highlight">7.20 ± 6.25</td><td>35/50</td><td>12.20 ± 8.10</td></tr>
-            <tr><th scope="row">9 mm</th><td class="highlight">42/50</td><td class="highlight">6.31 ± 5.80</td><td>33/50</td><td>14.13 ± 7.28</td></tr>
-            <tr><th scope="row">13 mm</th><td class="highlight">27/50</td><td class="highlight">7.13 ± 6.61</td><td>19/50</td><td>14.03 ± 6.09</td></tr>
+            <tr><th scope="row">0 mm</th><td class="highlight">50/50 (100%)</td><td class="highlight">1.71 ± 1.02</td><td class="highlight">4.80 / 20.66</td><td>48/50 (96%)</td><td>6.81 ± 4.20</td><td>8.89 / 27.74</td></tr>
+            <tr><th scope="row">2 mm</th><td class="highlight">50/50 (100%)</td><td class="highlight">4.02 ± 2.97</td><td class="highlight">5.92 / 30.52</td><td>46/50 (92%)</td><td>7.43 ± 3.80</td><td>9.88 / 31.80</td></tr>
+            <tr><th scope="row">5 mm</th><td class="highlight">48/50 (96%)</td><td class="highlight">4.38 ± 4.16</td><td class="highlight">5.88 / 25.62</td><td>38/50 (76%)</td><td>7.18 ± 4.03</td><td>8.18 / 35.84</td></tr>
+            <tr><th scope="row">9 mm</th><td class="highlight">42/50 (84%)</td><td class="highlight">5.31 ± 4.81</td><td class="highlight">6.45 / 26.86</td><td>26/50 (52%)</td><td>8.06 ± 4.31</td><td>11.16 / 48.23</td></tr>
+            <tr><th scope="row">13 mm</th><td>29/50 (58%)</td><td>8.64 ± 5.78</td><td>6.59 / 29.87</td><td>—</td><td>—</td><td>—</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="footnote">Values are from the experiments reported in the paper at the time of submission. —: no value in the paper (no successful trials, or a condition it does not report).</p>
     </div>
     <section class="peg-deployment-card" id="peg-deployment" aria-labelledby="peg-deployment-title" data-video-root="assets/peg-in-hole">
       <h5 id="peg-deployment-title">Policy Deployment in the Peg-in-Hole Task</h5>

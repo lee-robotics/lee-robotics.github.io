@@ -1,7 +1,7 @@
 ---
 Title: Robotic Powder Pouring with a Learned World Model
 Date: 2026-12-14
-Author: Seungmin Son, Dongwoo Ko, Young Jin Heo, Wan Kyun Chung, Joonho Lee
+Author: Seungmin Son, Dongwoo Ko, Youngjin Heo, Wan Kyun Chung, Joonho Lee
 ProjectUrl: projects/powder/
 Image: media/thumbnails/powder.mp4
 ThumbnailPoster: media/thumbnails/powder_poster.jpg

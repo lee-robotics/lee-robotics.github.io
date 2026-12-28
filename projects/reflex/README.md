@@ -36,10 +36,10 @@ Reading width and font size are independent: by default prose fills the 960px co
 | File | Editable content |
 | --- | --- |
 | `content/overview.md` | Paper title, authors, abstract, video caption |
-| `content/motivation.md` | Motivation paragraphs, placeholder label, comparison text/captions |
-| `content/primitives.md` | Section introduction and all three interactive primitive descriptions |
-| `content/training.md` | Training text, pipeline descriptions, figure caption |
-| `content/results.md` | EIR, peg-in-hole, surface tracking, table note, limitations |
+| `content/motivation.md` | Motivation paragraphs, comparison caption |
+| `content/primitives.md` | Caption and instructions of the interactive primitive figure |
+| `content/training.md` | Method text, figure caption and alt text |
+| `content/results.md` | Task descriptions, the two questions and their answers, table and plot descriptions, table footnote |
 | `content/bibtex.md` | BibTeX section heading and entry |
 
 Each file is split into named text blocks:
@@ -54,7 +54,7 @@ A blank line adds another paragraph in a body-text block.
 
 **Keep the `## key` lines unchanged**: they tell the layout where each block belongs. Edit the text underneath them. Headings, captions, and other inline fields should contain a single paragraph. A single newline creates a line break (useful for the paper title); for normal prose, keep each paragraph on one source line and enable your editor’s word wrap.
 
-The supported Markdown subset is **bold**, *emphasis*, and `[link text](URL)`. Raw HTML is displayed as text, not executed. Lists, Markdown tables, and additional heading syntax are not supported inside blocks. Interactive primitive fields (`spring-*`, `plane-*`, `rail-*`) must be single-line **plain text**, so initial rendering and primitive switching stay consistent.
+The supported Markdown subset is **bold**, *emphasis*, and `[link text](URL)`. Raw HTML is displayed as text, not executed. Lists, Markdown tables, and additional heading syntax are not supported inside blocks.
 
 The `abstract` block in `content/overview.md` appears in the “Abstract” box before the overview video. The box is always open, as on the other project pages.
 
@@ -166,7 +166,7 @@ Edit the card title in `content/results.md` (`peg-video-heading`), its structure
 - `build.py` — content validation and static HTML generation.
 - `index.html` — **generated output; do not edit it directly**.
 - `styles.css` — layout and responsive rules, consuming `theme.css` settings.
-- `script.js` — section tracking.
+- `script.js` — section tracking, and the tab, video and plot controls in Results.
 - `primitive-viewer.js` — interactive Three.js force-field viewer, radio selection, axis dragging, position sliders, and spring–damper force laws.
 - `assets/vendor/three.min.js` — locally vendored Three.js 0.158.0 (MIT license alongside it); no CDN required at runtime.
 - `assets/` — figures, videos and posters.
@@ -175,6 +175,6 @@ To deploy, run `python3 build.py` and commit `index.html` with the rest of the s
 
 ## Research content
 
-Reported results come from Sections IV-B and IV-D and Table II. Hardware and simulation results are labeled separately; insertion forces are estimates, not direct measurements. The primitive explorer is conceptual, not a physics simulation.
+Reported results come from Sections IV-B to IV-D and Tables II and III of the paper (arXiv:2610.02811v1); the hardware peg-insertion table copies Table II and says so in its footnote. Hardware and simulation results are labeled separately; insertion forces are estimates, not direct measurements. The primitive explorer is conceptual, not a physics simulation.
 
 Videos use H.264 MP4 rather than GIF for size and quality. All clips were re-encoded for this site (peg-in-hole at 540p, the rest at 720p, `-crf 28`, silent tracks dropped), which took the assets from 263 MB to under 50 MB. The paper PDF is not bundled; the page links to arXiv.
