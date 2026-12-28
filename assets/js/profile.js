@@ -204,7 +204,7 @@ function renderFundingAwards(profile) {
         // "link": the official announcement or list, shown after the awarding body.
         if (h.link) {
           const by = row.querySelector('.dated-row-secondary');
-          if (by) by.append(' · ', externalLink('Source', h.link));
+          if (by) by.append(' · ', externalLink('Link', h.link));
         }
         return row;
       })));

@@ -79,7 +79,7 @@ def build_html(p):
     if 'awards' not in hide:
         rows = ''.join(f'<div class="row"><div class="when">{esc(a.get("year"))}</div><div><div class="p">{esc(a.get("title"))}</div>'
                        f'<div class="s">{esc(a.get("by"))}'
-                       f'{" <a href=" + chr(34) + esc(a["link"]) + chr(34) + ">[source]</a>" if a.get("link") else ""}</div></div></div>'
+                       f'{" <a href=" + chr(34) + esc(a["link"]) + chr(34) + ">[link]</a>" if a.get("link") else ""}</div></div></div>'
                        for a in visible(p.get('awards')))
         section('Awards', rows)
     if 'service' not in hide:
