@@ -74,7 +74,6 @@ function renderPiCard(card) {
 // ---- Research list ----------------------------------------------------------
 
 const postList = document.getElementById('postList');
-const postCount = document.getElementById('postCount');
 
 /** The card's citation: without its "Park et al.", and without the paper title when that repeats the post's. */
 function cardCitation({ publication, title }) {
@@ -108,9 +107,6 @@ function renderPosts(posts) {
   postList.innerHTML = '';
   posts.forEach((post) => postList.appendChild(buildPostRow(post)));
   observeVideos(postList);
-  if (postCount) {
-    postCount.textContent = `${posts.length} post${posts.length === 1 ? '' : 's'} · newest first`;
-  }
 }
 
 // ---- Boot -------------------------------------------------------------------
