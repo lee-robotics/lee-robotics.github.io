@@ -219,8 +219,8 @@
       "authors": "Yunho Kim, Quan Nguyen, Taewhan Kim, Youngjin Heo, Joonho Lee",
       "venue": "Nature Communications",
       "award": "",
-      "link": "https://www.nature.com/articles/s41467-026-79488-4",
-      "cvLink": "https://www.nature.com/articles/s41467-026-79488-4",
+      "link": "https://doi.org/10.1038/s41467-026-79488-4",
+      "cvLink": "https://doi.org/10.1038/s41467-026-79488-4",
       "project": "projects/solder/",
       "hidden": false
     },
@@ -421,12 +421,14 @@
     {
       "year": "2024",
       "title": "Best Paper Award in Service Robotics",
-      "by": "IEEE ICRA"
+      "by": "IEEE ICRA",
+      "link": "https://www.ieee-ras.org/ras-congratulates-the-honorees-at-the-icra-2024-awards-ceremony/"
     },
     {
       "year": "2020",
       "title": "Best Paper Award, TC on Model-Based Optimization for Robotics",
-      "by": "IEEE Robotics & Automation Society"
+      "by": "IEEE Robotics & Automation Society",
+      "link": "https://www.ieee-ras.org/congratulations-to-the-winner-of-the-2020-tc-on-model-based-optimization-robotics-best-paper-award/"
     },
     {
       "year": "2019",
@@ -437,7 +439,8 @@
     {
       "year": "2019",
       "title": "Willi Studer Prize (Best Graduate), Robotics, Systems and Control",
-      "by": "D-MAVT, ETH Zurich"
+      "by": "D-MAVT, ETH Zurich",
+      "link": "https://mavt.ethz.ch/news-and-events/d-mavt-news/2019/05/willi-studer-preis-2019.html"
     }
   ],
   "service": [

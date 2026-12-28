@@ -201,10 +201,10 @@ function renderFundingAwards(profile) {
     host.appendChild(column('Awards',
       awards.map((h) => {
         const row = dateRow(String(h.year), h.title, h.by, 'date-48');
-        // "link": the published list of recipients, shown after the awarding body.
+        // "link": the official announcement or list, shown after the awarding body.
         if (h.link) {
           const by = row.querySelector('.dated-row-secondary');
-          if (by) by.append(' · ', externalLink('Recipients', h.link));
+          if (by) by.append(' · ', externalLink('Source', h.link));
         }
         return row;
       })));

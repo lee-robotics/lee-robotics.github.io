@@ -7,7 +7,8 @@ Image: media/thumbnails/solder_zoom_4x3.mp4
 ThumbnailPoster: media/thumbnails/solder_zoom_4x3_poster.jpg
 Description: A learning-augmented robot automation cell for motor assembly validated on the factory floor.
 Publication:  Kim et al., Learning-augmented robotic automation for real-world manufacturing, Nature Communications (2026)
-Publication Link: [Nature Communications](https://www.nature.com/articles/s41467-026-79488-4)
+Publication Link: [Nature Communications](https://doi.org/10.1038/s41467-026-79488-4)
+DOI: 10.1038/s41467-026-79488-4
 
 ---
 
