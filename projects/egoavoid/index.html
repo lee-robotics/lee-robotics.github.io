@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>EgoAvoid: Learning to Coordinate Gaze and Arm Motion for Safer Humanoid Manipulation · Neuromeka AI Lab</title>
-  <meta name="description" content="EgoAvoid combines a learned policy with model-based control so a humanoid robot coordinates gaze and arm motion to avoid static and moving obstacles, using a single head-mounted RGB-D camera." />
+  <title>EgoAvoid: Reactive Collision Avoidance for Humanoids · Neuromeka AI Lab</title>
+  <meta name="description" content="EgoAvoid lets a humanoid robot notice and dodge fixed and moving obstacles while it works, using only the camera on its head." />
   <link rel="icon" href="../../favicon.ico" />
   <link rel="canonical" href="https://lee-robotics.github.io/projects/egoavoid/" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="EgoAvoid: Learning to Coordinate Gaze and Arm Motion for Safer Humanoid Manipulation" />
-  <meta property="og:description" content="Reactive collision avoidance for humanoid manipulation with learned gaze and arm coordination, from one head-mounted RGB-D camera." />
+  <meta property="og:title" content="EgoAvoid: Reactive Collision Avoidance for Humanoids" />
+  <meta property="og:description" content="A humanoid robot that notices and dodges obstacles while it works, using only the camera on its head." />
   <meta property="og:url" content="https://lee-robotics.github.io/projects/egoavoid/" />
   <meta property="og:image" content="https://lee-robotics.github.io/projects/egoavoid/assets/egoavoid-og.jpg" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
-    "headline": "EgoAvoid: Learning to Coordinate Gaze and Arm Motion for Safer Humanoid Manipulation",
+    "headline": "EgoAvoid: Reactive Collision Avoidance for Humanoids",
     "author": [
       { "@type": "Person", "name": "Geontae Park" },
       { "@type": "Person", "name": "Dongwoo Ko" },
@@ -52,15 +52,15 @@
          bottom plays them only while they are on screen. -->
     <section id="overview" class="project-head" aria-labelledby="paper-title">
       <p class="kicker">Neuromeka AI Lab · 2026</p>
-      <h1 id="paper-title">EgoAvoid: Learning to Coordinate Gaze and Arm Motion for Safer Humanoid Manipulation</h1>
+      <h1 id="paper-title">EgoAvoid: Reactive Collision Avoidance for Humanoids</h1>
       <p class="project-authors"><span>Geontae Park, Dongwoo Ko, Young Jin Heo, Wan Kyun Chung, Joonho Lee<sup>*</sup></span></p>
       <p class="project-affiliation">Neuromeka · POSTECH · <sup>*</sup> Corresponding author: <a href="mailto:joonho.lee@neuromeka.com">joonho.lee@neuromeka.com</a></p>
       <div class="project-links" aria-label="Paper links">
         <span class="project-status">Submitted to IEEE RA-L</span>
       </div>
       <div id="abstract" class="project-abstract">
-        <h2 class="project-abstract-title">Abstract</h2>
-        <p>To perform manipulation tasks safely, humanoid robots must coordinate their gaze and arm movements to detect and avoid approaching obstacles. We present EgoAvoid, a framework that combines learned and model-based control for reactive collision avoidance using a single head-mounted RGB-D camera. During task tracking, a learned policy actively directs the robot’s gaze to monitor its surroundings. When a moving obstacle is detected, the same policy coordinates gaze and arm motion to avoid it until task tracking can resume. EgoAvoid predicts separate static and dynamic signed distance fields (SDFs) to retain previously observed static geometry across viewpoint changes while rapidly updating dynamic geometry. These fields guide both the learned policy and the model-based controller. Trained in simulation, our policy enabled a humanoid robot to complete manipulation tasks while avoiding obstacles in real time using only onboard sensing. Controlled experiments in simulation showed that learned viewpoint control improved obstacle visibility and reduced collision rates. With both static and dynamic obstacles, switching between task tracking and reactive avoidance enabled EgoAvoid to more than double the collision-free success rate of the best baseline (59.84% vs. 27.72%).</p>
+        <h2 class="project-abstract-title">Overview</h2>
+        <p>Humanoid robots working near people need to notice obstacles in time and move out of the way without abandoning their task. EgoAvoid studies how a robot can do that with only the camera on its head. A policy trained in simulation decides where the robot looks while it works and, when something moves into its workspace, also takes over the arms to dodge it. A model-based controller keeps the motion within safety limits throughout. The robot remembers fixed objects it has already seen and tracks moving ones separately, so it can look around without losing the scene. We show it on a real humanoid handling objects as people reach in and move things around it.</p>
       </div>
       <figure class="project-figure">
         <div class="video">
