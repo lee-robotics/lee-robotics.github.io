@@ -805,29 +805,15 @@ a.mosaic-tile:hover .mosaic-caption-title {
 
 .mosaic-caption-title {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.3;
   text-wrap: balance;
 }
 
-.mosaic-caption-sub {
-  margin-top: 2px;
-  font-size: 11px;
-  line-height: 1.3;
-  opacity: 0.9;
-}
-
 /* Single-column tiles are small; keep their paper titles from filling them. */
 .mosaic-tile[data-cols='1'] .mosaic-caption {
-  padding: 28px 8px 6px;
-}
-
-.mosaic-tile[data-cols='1'] .mosaic-caption-title {
-  font-size: 11px;
-}
-
-.mosaic-tile[data-cols='1'] .mosaic-caption-sub {
-  font-size: 11px;
+  padding: 28px 4px 6px 6px;
+  overflow-wrap: break-word;
 }
 
 /* Date-led rows (experience, education, awards). */
@@ -905,21 +891,14 @@ a.funding-title:hover {
   color: var(--color-meta);
 }
 
+.funding-amount {
+  color: var(--color-accent);
+}
+
 .funding-press {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 10px;
-}
-
-.funding-amount {
-  align-self: start;
-  margin-top: 4px;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  padding: 3px 10px;
-  background: var(--color-badge-bg);
-  color: var(--color-badge-text);
-  white-space: nowrap;
 }
 
 .pub-row {

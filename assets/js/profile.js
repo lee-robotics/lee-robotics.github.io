@@ -116,7 +116,6 @@ function renderMosaic(profile) {
     if (tile.caption) {
       const caption = el('div', 'mosaic-caption');
       caption.appendChild(el('div', 'mosaic-caption-title', tile.caption));
-      if (tile.sub) caption.appendChild(el('div', 'mosaic-caption-sub', tile.sub));
       cell.appendChild(caption);
     }
     host.appendChild(cell);
@@ -177,6 +176,8 @@ function buildFundingColumn(grants) {
     body.appendChild(g.link ? externalLink(g.title, g.link, 'funding-title') : el('div', 'funding-title', g.title));
     if (g.program) body.appendChild(el('div', 'funding-program', g.program));
     if (g.role) body.appendChild(el('div', 'funding-role', g.role));
+    // The budget is a plain line in the accent colour, so it wraps on narrow screens.
+    if (g.amount) body.appendChild(el('div', 'funding-amount', g.amount));
     if (g.partners) body.appendChild(el('div', 'funding-meta', `Partners: ${g.partners}`));
     const press = visible(g.press).filter((item) => item.label && item.href);
     if (press.length) {
@@ -184,7 +185,6 @@ function buildFundingColumn(grants) {
       press.forEach((item) => line.appendChild(externalLink(item.label, item.href)));
       body.appendChild(line);
     }
-    if (g.amount) body.appendChild(el('div', 'funding-amount', g.amount));
     row.appendChild(body);
     col.appendChild(row);
   });
@@ -201,11 +201,11 @@ function renderFundingAwards(profile) {
     host.appendChild(column('Awards',
       awards.map((h) => {
         const row = dateRow(String(h.year), h.title, h.by, 'date-48');
-        // "link": the official announcement or list, shown after the awarding body.
-        if (h.link) {
-          const by = row.querySelector('.dated-row-secondary');
-          if (by) by.append(' · ', externalLink('Link', h.link));
-        }
+        // After the awarding body: "link" is the official award page or list,
+        // "article" a news article about it.
+        const by = row.querySelector('.dated-row-secondary');
+        if (by && h.link) by.append(' · ', externalLink('Link', h.link));
+        if (by && h.article) by.append(' · ', externalLink('Article', h.article));
         return row;
       })));
   }
