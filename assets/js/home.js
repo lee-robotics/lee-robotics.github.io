@@ -22,7 +22,7 @@ function renderHeroCopy(url) {
 }
 
 /**
- * Keep the headline on one line: it is set not to wrap, and when the column
+ * Keep the headline on one line where the CSS sets it not to wrap: when the column
  * is narrower than the text the font size is scaled down to fit.
  */
 function keepOnOneLine(el) {

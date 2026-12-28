@@ -296,7 +296,7 @@ h2 {
 }
 
 .hero-text h1 {
-  /* One line at every width: home.js scales the size down when the column is narrower than the text. */
+  /* One line above the phone breakpoint: home.js scales the size down when the column is narrower than the text. */
   font-size: 36px;
   line-height: 1.08;
   white-space: nowrap;
@@ -1291,6 +1291,13 @@ a.student-name {
   .hero-text {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
+  }
+
+  /* Phones: two lines at a readable size instead of one small line. */
+  .hero-text h1 {
+    font-size: 28px;
+    white-space: normal;
+    text-wrap: balance;
   }
 
   .pi-card {
