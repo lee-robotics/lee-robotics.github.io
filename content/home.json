@@ -18,8 +18,8 @@
   "piCard": {
     "href": "profile.html",
     "photo": "media/team_pic/joonho_head.jpg",
-    "name": "Dr. Joonho Lee",
-    "cta": "PI profile →"
+    "name": "PI: Joonho Lee",
+    "cta": "Profile →"
   },
   "fallbackThumbnail": "media/hero/eir_gemini.jpg"
 }

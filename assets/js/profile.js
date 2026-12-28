@@ -199,7 +199,15 @@ function renderFundingAwards(profile) {
   if (grants.length) host.appendChild(buildFundingColumn(grants));
   if (awards.length) {
     host.appendChild(column('Awards',
-      awards.map((h) => dateRow(String(h.year), h.title, h.by, 'date-48'))));
+      awards.map((h) => {
+        const row = dateRow(String(h.year), h.title, h.by, 'date-48');
+        // "link": the published list of recipients, shown after the awarding body.
+        if (h.link) {
+          const by = row.querySelector('.dated-row-secondary');
+          if (by) by.append(' · ', externalLink('Recipients', h.link));
+        }
+        return row;
+      })));
   }
   if (!grants.length && !awards.length) host.hidden = true;
 }
@@ -328,7 +336,7 @@ function renderTalks(profile) {
   // With nothing marked, every talk is shown and there is no toggle.
   const selected = talks.filter((t) => t.selected === true);
   const collapsible = selected.length > 0 && selected.length < talks.length;
-  const heading = el('h2', '', collapsible ? 'Selected talks' : 'Invited talks & lectures');
+  const heading = el('h2', '', collapsible ? 'Talks' : 'Invited talks & lectures');
   const head = el('div', 'section-head');
   head.appendChild(heading);
   if (collapsible) {
@@ -337,7 +345,6 @@ function renderTalks(profile) {
     const sync = (expanded) => {
       toggle.setAttribute('aria-expanded', String(expanded));
       toggle.textContent = expanded ? 'Show selected' : `Full list (${talks.length}) →`;
-      heading.textContent = expanded ? 'Invited talks & lectures' : 'Selected talks';
       host.querySelectorAll('.talk-row-extra').forEach((row) => { row.hidden = !expanded; });
     };
     toggle.addEventListener('click', () => sync(toggle.getAttribute('aria-expanded') !== 'true'));

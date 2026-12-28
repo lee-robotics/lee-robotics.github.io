@@ -40,7 +40,7 @@
         "cols": 2,
         "rows": 1,
         "caption": "Learned robot soldering, validated on a live factory floor",
-        "sub": "Nature Communications 2026, accepted",
+        "sub": "Nature Communications 2026",
         "href": "projects/solder/"
       },
       {
@@ -136,7 +136,7 @@
       "when": "2018 – 2024",
       "org": "ETH Zurich, Robotic Systems Lab",
       "degree": "PhD, Mechanical Engineering",
-      "note": "Thesis: Advancing the Autonomy of Legged Robots: From the Lab to the Real-world · Supervisor: Marco Hutter · Co-examiners: Vladlen Koltun, Sehoon Ha"
+      "note": "“Advancing the Autonomy of Legged Robots: From the Lab to the Real-world” · Supervised by Marco Hutter"
     },
     {
       "when": "2017 – 2018",
@@ -152,11 +152,11 @@
   "funding": [
     {
       "when": "2024 – 2029",
-      "title": "Development of AI-based medical and care humanoid robot",
+      "title": "Development of service humanoid for hospitals",
       "program": "International Joint R&D Program, KIAT, Ministry of Trade, Industry and Energy",
       "role": "Planned the project and lead its execution",
       "partners": "Georgia Tech (Sehoon Ha et al.), ETRI, KAIST",
-      "amount": "≈ US$7M (KRW 10B) over 5 years",
+      "amount": "KRW 2B (≈ US$1.4M) / year; Neuromeka: 0.8B / year",
       "link": "https://zdnet.co.kr/view/?no=20240919155157",
       "press": [
         {
@@ -171,17 +171,6 @@
     }
   ],
   "publications": [
-    {
-      "year": 2026,
-      "title": "Bridging vision-language reasoning and learned control for legged navigation in the wild",
-      "authors": "Takahiro Miki, Robin Schmid, Manthan Patel, Turcan Tuna, Julia Richter, Julian Nubert, Joonho Lee, Matthias Müller, Marco Hutter",
-      "venue": "Science Robotics 11(120)",
-      "award": "",
-      "link": "https://doi.org/10.1126/scirobotics.aee1549",
-      "project": "https://roam-hiking.github.io/",
-      "cvLink": "https://doi.org/10.1126/scirobotics.aee1549",
-      "hidden": false
-    },
     {
       "year": 2026,
       "title": "EgoAvoid: Reactive collision avoidance for humanoids",
@@ -204,6 +193,17 @@
     },
     {
       "year": 2026,
+      "title": "Bridging vision-language reasoning and learned control for legged navigation in the wild",
+      "authors": "Takahiro Miki, Robin Schmid, Manthan Patel, Turcan Tuna, Julia Richter, Julian Nubert, Joonho Lee, Matthias Müller, Marco Hutter",
+      "venue": "Science Robotics 11(120)",
+      "award": "",
+      "link": "https://doi.org/10.1126/scirobotics.aee1549",
+      "project": "https://roam-hiking.github.io/",
+      "cvLink": "https://doi.org/10.1126/scirobotics.aee1549",
+      "hidden": false
+    },
+    {
+      "year": 2026,
       "title": "Learning reflexive behavior for contact-rich manipulation",
       "authors": "Quan Nguyen, Yunho Kim, Joonho Lee",
       "venue": "Submitted to ICRA 2027",
@@ -217,10 +217,10 @@
       "year": 2026,
       "title": "Learning-augmented robotic automation for real-world manufacturing",
       "authors": "Yunho Kim, Quan Nguyen, Taewhan Kim, Youngjin Heo, Joonho Lee",
-      "venue": "Nature Communications, accepted · arXiv:2604.22235",
+      "venue": "Nature Communications",
       "award": "",
-      "link": "https://arxiv.org/abs/2604.22235",
-      "cvLink": "https://arxiv.org/abs/2604.22235",
+      "link": "https://www.nature.com/articles/s41467-026-79488-4",
+      "cvLink": "https://www.nature.com/articles/s41467-026-79488-4",
       "project": "projects/solder/",
       "hidden": false
     },
@@ -413,9 +413,10 @@
   ],
   "awards": [
     {
-      "year": "2025",
-      "title": "ETH Zurich Medal for outstanding doctoral thesis",
-      "by": "ETH Zurich"
+      "year": "2024",
+      "title": "ETH Medal for outstanding doctoral thesis",
+      "by": "ETH Zurich",
+      "link": "https://ethz.ch/content/dam/ethz/main/eth-zurich/education/auszeichnungen-preise/files/eth-medaille/medaille-doktorarbeit-2024.pdf"
     },
     {
       "year": "2024",
@@ -429,8 +430,9 @@
     },
     {
       "year": "2019",
-      "title": "ETH Zurich Medal for outstanding master’s thesis",
-      "by": "ETH Zurich"
+      "title": "ETH Medal for outstanding master’s thesis",
+      "by": "ETH Zurich",
+      "link": "https://mavt.ethz.ch/news-and-events/d-mavt-news/2019/05/eth-medaille-2019.html"
     },
     {
       "year": "2019",
@@ -603,7 +605,7 @@
     },
     {
       "date": "2021.07.02",
-      "selected": true,
+      "selected": false,
       "title": "Learning quadrupedal locomotion over challenging terrain",
       "venue": "Telluride Neuromorphic Cognition Engineering Workshop",
       "country": "US"

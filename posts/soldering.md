@@ -5,9 +5,9 @@ ProjectUrl: projects/solder/
 Author: Neuromeka AI Group
 Image: media/thumbnails/solder_zoom_4x3.mp4
 ThumbnailPoster: media/thumbnails/solder_zoom_4x3_poster.jpg
-Description: A bimanual cobot runs continuously on a motor production line, demonstrating robust vision-based control in a real-world industrial setup.
-Publication:  Kim et al., Learning-augmented robotic automation for real-world manufacturing, Nature Communications (2026, accepted) · arXiv:2604.22235
-Publication Link: [arXiv](https://arxiv.org/abs/2604.22235)
+Description: A learning-augmented robot automation cell for motor assembly validated on the factory floor.
+Publication:  Kim et al., Learning-augmented robotic automation for real-world manufacturing, Nature Communications (2026)
+Publication Link: [Nature Communications](https://www.nature.com/articles/s41467-026-79488-4)
 
 ---
 

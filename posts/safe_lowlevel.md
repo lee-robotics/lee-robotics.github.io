@@ -4,7 +4,7 @@ Date: 2025-12-05
 Author: POSTECH RNB Lab × Neuromeka
 Image: media/thumbnails/safe_lowlevel.mp4
 ThumbnailPoster: media/thumbnails/safe_lowlevel_poster.jpg
-Description: A feasibility-guaranteed “safety filter” that keeps robots within critical limits even when many constraints must be enforced at once.
+Description: A feasibility-guaranteed safety filter that considers multiple simultaneous constraints.
 Publication: Ko et al., A Backup Control Barrier Function Approach for Safety-Critical Control of Mechanical Systems Under Multiple Constraints, IEEE/ASME TMECH (2025)
 Publication Link: [IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/10787265)
 DOI: 10.1109/TMECH.2024.3504573
