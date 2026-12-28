@@ -1320,30 +1320,16 @@ a.student-name {
     height: 140px;
   }
 
-  /* Two equal columns: the desktop spans would leave tiles too small for
-     their captions, so every tile takes one cell and the small caption. */
+  /* Same arrangement as desktop, scaled with the viewport: rows are the
+     desktop row height as a fraction of the content width. Captions cannot
+     fit at this size, so they hide; the tiles still link. */
   .mosaic {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: auto;
-    gap: 6px;
-  }
-
-  .mosaic-tile {
-    grid-column: auto;
-    grid-row: auto;
-    aspect-ratio: 4 / 3;
+    grid-auto-rows: calc((100vw - 2 * var(--content-padding)) * var(--mosaic-row-frac, 0.11));
+    gap: 4px;
   }
 
   .mosaic .mosaic-caption {
-    padding: 28px 8px 6px;
-  }
-
-  .mosaic .mosaic-caption-title {
-    font-size: 11px;
-  }
-
-  .mosaic .mosaic-caption-sub {
-    font-size: 10px;
+    display: none;
   }
 
   .people-grid {
