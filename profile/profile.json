@@ -3,7 +3,7 @@
   "photo": "media/team_pic/joonho.jpeg",
   "role": "Director, Neuromeka AI Lab",
   "status": "On military duty (until 2027.4.30., Technical Research Personnel)",
-  "bio": "Robotics researcher and hands-on systems engineer, combining robot learning research with end-to-end development and real-world deployment. PhD from ETH Zurich’s Robotic Systems Lab, with a focus on legged robotics; now leading AI research for industrial robots at Neuromeka.",
+  "bio": "Robotics researcher and hands-on systems engineer, taking robot learning from research to real-world deployment. PhD in legged robotics from ETH Zurich; now leading AI research at Neuromeka.",
   "links": [
     {
       "label": "lee-robotics.github.io/profile.html",
@@ -249,7 +249,7 @@
       "venue": "ICRA",
       "award": "Best Paper Award in Service Robotics",
       "link": "https://doi.org/10.1109/ICRA57147.2024.10610271",
-      "hidden": false
+      "hidden": true
     },
     {
       "year": 2024,
@@ -305,7 +305,7 @@
       "venue": "Field Robotics 2",
       "award": "",
       "link": "https://doi.org/10.55417/fr.2022011",
-      "hidden": false
+      "hidden": true
     },
     {
       "year": 2020,
