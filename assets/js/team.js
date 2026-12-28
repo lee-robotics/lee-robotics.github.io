@@ -6,13 +6,14 @@
 //     Meta: Seoul           optional, shown at the right of the first section's heading
 //     Contact: text         optional, the line beside an "Open positions" heading
 //     Hidden: true          optional, the whole section stays in the file but is not rendered
-//   ## Name | Role          a person row, or an opening in the positions section
+//   ## Name                 a person (photo, name, links), or an opening in the
+//                           positions section
 //     Image: path           person photo
-//     Link: [Label](url)    optional external link, shown after the credentials
-//     Profile: profile.html optional in-site profile page, shown as "Profile →"
+//     Link: [Label](url)    optional external link, shown under the name
+//     Profile: profile.html optional in-site profile page, shown as "PI profile →"
 //     Location: Seoul       opening location badge
-//     - bullet              credentials; for an opening, the first bullet is the
-//                           requirement and the rest are joined with " · "
+//     - bullet              openings only: the first bullet is the requirement and
+//                           the rest are joined with " · "
 //   ### Partner labs        a labelled sub-block, one bullet per lab:
 //     - [Name](url) | Institution | optional/logo.svg  (shown small, right of the name)
 
@@ -40,9 +41,9 @@ function parseTeamMarkdown(markdown) {
       return;
     }
     if (line.startsWith('## ')) {
-      const [name, role = ''] = splitPipes(line.slice(3));
+      const name = line.slice(3).trim();
       list = null;
-      entry = { name, role, meta: {}, bullets: [] };
+      entry = { name, meta: {}, bullets: [] };
       if (group && name) group.entries.push(entry);
       return;
     }
@@ -76,8 +77,8 @@ function buildSectionHead(title, metaText) {
   return head;
 }
 
-function buildPersonRow(person) {
-  const row = el('div', 'person-row');
+function buildPerson(person) {
+  const card = el('div', 'person');
 
   const photo = el('div', 'person-photo');
   if (person.meta.image) {
@@ -90,31 +91,21 @@ function buildPersonRow(person) {
     const initials = person.name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
     photo.appendChild(el('span', 'person-initials', initials));
   }
-  row.appendChild(photo);
+  card.appendChild(photo);
 
   const identity = el('div', 'person-identity');
   identity.appendChild(el('div', 'person-name', person.name));
-  if (person.role) identity.appendChild(el('div', 'person-role', person.role));
-  row.appendChild(identity);
 
-  const credentials = el('div', 'person-credentials');
-  person.bullets.forEach((bullet) => {
-    const span = el('span');
-    appendInlineMarkdown(span, bullet);
-    credentials.appendChild(span);
-  });
-  if (person.meta.link) {
-    const span = el('span');
-    appendInlineMarkdown(span, person.meta.link);
-    credentials.appendChild(span);
-  }
+  const links = el('div', 'person-links');
+  if (person.meta.link) appendInlineMarkdown(links, person.meta.link);
   if (person.meta.profile) {
-    const link = el('a', '', 'Profile →');
+    const link = el('a', '', 'PI profile →');
     link.href = person.meta.profile;
-    credentials.appendChild(link);
+    links.appendChild(link);
   }
-  row.appendChild(credentials);
-  return row;
+  if (links.childNodes.length) identity.appendChild(links);
+  card.appendChild(identity);
+  return card;
 }
 
 function buildPartnerLab(bullet) {
@@ -160,7 +151,9 @@ function buildPartnerLabs(list) {
 function buildPeopleSection(group, metaText) {
   const section = el('div', 'section-rows');
   section.appendChild(buildSectionHead(group.name, metaText));
-  group.entries.forEach((person) => section.appendChild(buildPersonRow(person)));
+  const people = el('div', 'people-grid');
+  group.entries.forEach((person) => people.appendChild(buildPerson(person)));
+  section.appendChild(people);
   group.lists
     .filter((list) => list.title.toLowerCase() === PARTNER_LABS_LABEL)
     .forEach((list) => section.appendChild(buildPartnerLabs(list)));

@@ -103,7 +103,7 @@ function renderPiCard(card) {
   if (card.summary) body.appendChild(el('div', 'pi-card-summary', card.summary));
   host.appendChild(body);
 
-  host.appendChild(el('div', 'pi-card-cta', card.cta || 'Profile →'));
+  host.appendChild(el('div', 'pi-card-cta', card.cta || 'PI profile →'));
   host.hidden = false;
 }
 
@@ -111,6 +111,12 @@ function renderPiCard(card) {
 
 const postList = document.getElementById('postList');
 const postCount = document.getElementById('postCount');
+
+/** The card's citation: without its "Park et al.", and without the paper title when that repeats the post's. */
+function cardCitation({ publication, title }) {
+  const citation = publication.replace(/^[^,]+ et al\.,\s*/, '');
+  return citation.startsWith(`${title}, `) ? citation.slice(title.length + 2) : citation;
+}
 
 function buildPostRow(post) {
   const row = el('a', 'post-row');
@@ -125,10 +131,10 @@ function buildPostRow(post) {
   }
 
   const body = el('div', 'post-row-body');
-  body.appendChild(createMetaLine(post, 'post-row-meta'));
+  if (post.date) body.appendChild(el('div', 'post-row-meta', post.date));
   body.appendChild(el('h3', '', post.title));
   if (post.description) body.appendChild(el('p', 'post-row-desc', post.description));
-  if (post.publication) body.appendChild(el('div', 'post-row-publication', post.publication));
+  if (post.publication) body.appendChild(el('div', 'post-row-publication', cardCitation(post)));
   row.appendChild(body);
   return row;
 }

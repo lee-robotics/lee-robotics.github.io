@@ -2,8 +2,8 @@
 Title: RL-based Collision Avoidance
 Date: 2025-01-30
 Author: Neuromeka AI Group
-Image: media/thumbnails/left_to_right.mp4
-ThumbnailPoster: media/thumbnails/left_to_right_poster.jpg
+Image: media/thumbnails/left_to_right_4x3.mp4
+ThumbnailPoster: media/thumbnails/left_to_right_4x3_poster.jpg
 Description: Fast, adaptive collision avoidance for high-precision industrial robots.
 Publication:  Lee et al., Learning fast, tool-aware collision avoidance for collaborative robots, IEEE RA-L (2025)
 Publication Link: [IEEE RA-L](https://ieeexplore.ieee.org/abstract/document/11031214), [arXiv](https://arxiv.org/abs/2508.20457)
