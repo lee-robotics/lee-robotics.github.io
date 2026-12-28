@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Barlow+Condensed:wght@600&display=swap" />
   <!-- The ?v= query makes browsers refetch the stylesheets after an edit; bump it when they change. -->
   <link rel="stylesheet" href="../../assets/css/styles.css?v=20261227c" />
-  <link rel="stylesheet" href="styles.css?v=20261228d" />
+  <link rel="stylesheet" href="styles.css?v=20261228e" />
 </head>
 <body>
   <div id="siteHeader"></div>
@@ -104,17 +104,15 @@
           <li class="step">
             <h4 class="step-name"><span>1</span>Automatic data collection</h4>
             <div class="step-media">
-              <video data-autoplay muted loop playsinline controls preload="none" width="960" height="540" poster="assets/data-collection-poster.jpg" aria-label="One robot pours powder into a cup on a scale; the other returns the cup's contents to a dispenser, which refills the container for the next pour. 5× speed."><source src="assets/data-collection.mp4" type="video/mp4"></video>
+              <video data-autoplay muted loop playsinline controls preload="none" width="960" height="540" poster="assets/data-collection-poster.jpg" aria-label="One robot pours powder into a cup on a scale; the other returns the cup's contents to a dispenser, which refills the container for the next pour. 8× speed."><source src="assets/data-collection.mp4" type="video/mp4"></video>
             </div>
-            <p>Two robots pour, weigh and refill without supervision, for about 12 hours per powder (video at 5× speed).</p>
+            <p>Two robots pour, weigh and refill without supervision, for about 12 hours per powder (video at 8× speed).</p>
           </li>
           <li class="step">
             <h4 class="step-name"><span>2</span>World model</h4>
             <div class="step-media step-media-split">
               <div class="step-photos">
-                <img src="assets/pile-flour.jpg" width="440" height="206" alt="Steep pile of flour" loading="lazy" />
-                <img src="assets/pile-cocoa.jpg" width="440" height="206" alt="Pile of cocoa" loading="lazy" />
-                <img src="assets/pile-rice.jpg" width="440" height="206" alt="Shallow pile of rice" loading="lazy" />
+                <img src="assets/piles.jpg" width="560" height="981" alt="Piles of flour, cocoa and rice on the same base. The flour stands steepest and the rice lies flattest." loading="lazy" />
               </div>
               <svg class="graph" viewBox="0 0 266 250" role="img" aria-label="Five models each predict a distribution over the mass of the next pour; their mean is the prediction.">
                   <path class="mean-fill" d="M29.6,198.0 33.5,197.9 37.3,197.9 41.2,197.7 45.1,197.5 48.9,197.2 52.8,196.7 56.7,195.8 60.5,194.6 64.4,192.9 68.3,190.5 72.1,187.3 76.0,183.2 79.9,178.2 83.7,172.1 87.6,165.1 91.5,157.3 95.3,148.9 99.2,140.5 103.1,132.4 106.9,125.2 110.8,119.3 114.7,115.0 118.5,112.5 122.4,111.8 126.3,112.6 130.1,114.8 134.0,118.0 137.9,122.0 141.7,126.7 145.6,132.0 149.5,137.6 153.3,143.6 157.2,149.7 161.1,155.9 164.9,162.0 168.8,167.7 172.7,173.1 176.5,177.9 180.4,182.2 184.3,185.8 188.1,188.8 192.0,191.3 195.9,193.2 199.7,194.7 203.6,195.7 207.5,196.5 211.3,197.1 215.2,197.4 219.1,197.7 222.9,197.8 226.8,197.9 230.7,197.9 234.5,198.0 238.4,198.0 L238.4,198 L29.6,198Z" />
@@ -165,8 +163,8 @@
             <h4 class="step-name"><span>4</span>Dynamics fine-tuning</h4>
             <div class="step-media step-media-split">
               <div class="step-photos">
-                <figure><img src="assets/sugar-dry.jpg" width="356" height="258" alt="" loading="lazy" /><figcaption>Dry sugar</figcaption></figure>
-                <figure><img src="assets/sugar-humid.jpg" width="356" height="258" alt="" loading="lazy" /><figcaption>Humid sugar</figcaption></figure>
+                <figure><img src="assets/sugar-dry.jpg" width="428" height="310" alt="" loading="lazy" /><figcaption>Dry sugar</figcaption></figure>
+                <figure><img src="assets/sugar-humid.jpg" width="428" height="310" alt="" loading="lazy" /><figcaption>Humid sugar</figcaption></figure>
               </div>
               <svg class="graph" viewBox="0 0 266 250" role="img" aria-label="Pouring 80 g of humid sugar: 55.7 g without fine-tuning, 79.1 g with it.">
                   <rect class="bar" x="48" y="102.5" width="64" height="97.5" />

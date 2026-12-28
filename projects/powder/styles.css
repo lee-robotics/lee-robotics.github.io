@@ -143,6 +143,13 @@ html {
   min-height: 0;
 }
 
+/* The photos are shot on black: show each one whole, standing on the bottom
+   edge of its row, and let the black of the pane fill what is left. */
+.step-photos img {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
 .step-photos figure {
   position: relative;
   margin: 0;
