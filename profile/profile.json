@@ -60,7 +60,8 @@
         "rows": 1,
         "position": "50% 45%",
         "caption": "Powder dispensing with a cobot",
-        "sub": "Ongoing work"
+        "sub": "Submitted to IEEE T-ASE",
+        "href": "projects/powder/"
       },
       {
         "src": "media/thumbnails/left_to_right.mp4",
@@ -194,12 +195,13 @@
     },
     {
       "year": 2026,
-      "title": "Accurate pouring-based powder dispensing via world models",
+      "title": "Robotic powder pouring with a learned world model",
       "authors": "Seungmin Son, Dongwoo Ko, Young Jin Heo, Wan Kyun Chung, Joonho Lee",
-      "venue": "Manuscript under preparation",
+      "venue": "Submitted to IEEE T-ASE",
       "award": "",
       "link": "",
-      "hidden": true
+      "project": "projects/powder/",
+      "hidden": false
     },
     {
       "year": 2026,
@@ -332,7 +334,7 @@
       "title": "EgoAvoid: Reactive collision avoidance for humanoids"
     },
     {
-      "title": "Accurate pouring-based powder dispensing via world models"
+      "title": "Robotic powder pouring with a learned world model"
     },
     {
       "title": "Learning reflexive behavior for contact-rich manipulation"

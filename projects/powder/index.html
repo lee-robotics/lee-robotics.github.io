@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Robotic Powder Pouring with a Learned World Model · Neuromeka AI Lab</title>
+  <meta name="description" content="A robot pours powders to a target mass using a world model learned from data that two robots collect on their own, with planning and online fine-tuning during deployment." />
+  <link rel="icon" href="../../favicon.ico" />
+  <link rel="canonical" href="https://lee-robotics.github.io/projects/powder/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Robotic Powder Pouring with a Learned World Model" />
+  <meta property="og:description" content="Robotic powder pouring to within a gram, with a world model learned from automatically collected data." />
+  <meta property="og:url" content="https://lee-robotics.github.io/projects/powder/" />
+  <meta property="og:image" content="https://lee-robotics.github.io/projects/powder/assets/powder-og.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Robotic Powder Pouring with a Learned World Model",
+    "author": [
+      { "@type": "Person", "name": "Seungmin Son" },
+      { "@type": "Person", "name": "Dongwoo Ko" },
+      { "@type": "Person", "name": "Young Jin Heo" },
+      { "@type": "Person", "name": "Wan Kyun Chung" },
+      { "@type": "Person", "name": "Joonho Lee", "url": "https://lee-robotics.github.io/profile.html" }
+    ],
+    "url": "https://lee-robotics.github.io/projects/powder/"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Barlow+Condensed:wght@600&display=swap" />
+  <!-- The ?v= query makes browsers refetch the stylesheets after an edit; bump it when they change. -->
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=20261227c" />
+  <link rel="stylesheet" href="styles.css?v=20261228d" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <nav class="project-nav" aria-label="Page sections">
+    <div class="project-nav-inner">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#framework">Framework</a>
+    </div>
+  </nav>
+
+  <main class="wrap wrap-project" id="main">
+    <a class="post-back" href="../../index.html#research">← Research</a>
+
+    <!-- Clips carry data-autoplay instead of the autoplay attribute: the script at the
+         bottom plays them only while they are on screen. -->
+    <section id="overview" class="project-head" aria-labelledby="paper-title">
+      <p class="kicker">Neuromeka AI Lab · 2026</p>
+      <h1 id="paper-title">Robotic Powder Pouring with a Learned World Model</h1>
+      <p class="project-authors"><span>Seungmin Son, Dongwoo Ko, Young Jin Heo, Wan Kyun Chung, Joonho Lee<sup>*</sup></span></p>
+      <p class="project-affiliation">Neuromeka · POSTECH · <sup>*</sup> Corresponding author: <a href="mailto:joonho.lee@neuromeka.com">joonho.lee@neuromeka.com</a></p>
+      <div class="project-links" aria-label="Paper links">
+        <span class="project-status">Submitted to IEEE T-ASE</span>
+      </div>
+      <div id="abstract" class="project-abstract">
+        <h2 class="project-abstract-title">Overview</h2>
+        <p>Weighing out powder is still often done by hand, because flour, rice and salt all flow differently and the same motion releases a different amount of each. This project teaches a robot to pour many powders to a target mass. Two robots first collect data on their own by pouring, weighing and refilling. From those pours we learn a world model that predicts how much powder the next motion will release, and we train a pouring policy inside it. At work, the robot uses the policy and the model together to plan each pour, and updates the model after every run. It usually lands within a gram of the target, and it adapts when a powder is new or when humidity changes how a familiar one flows.</p>
+      </div>
+      <figure class="project-figure">
+        <ul class="powders">
+          <li>
+            <div class="video"><video data-autoplay muted loop playsinline preload="auto" width="336" height="268" poster="assets/cocoa-poster.jpg" aria-label="The robot pours cocoa from a glass container into a cup on a scale."><source src="assets/cocoa.mp4" type="video/mp4"></video></div>
+            <p><strong>Cocoa</strong><span>−0.8 g</span></p>
+          </li>
+          <li>
+            <div class="video"><video data-autoplay muted loop playsinline preload="auto" width="336" height="268" poster="assets/flour-poster.jpg" aria-label="The robot pours flour from a glass container into a cup on a scale."><source src="assets/flour.mp4" type="video/mp4"></video></div>
+            <p><strong>Flour</strong><span>+0.8 g</span></p>
+          </li>
+          <li>
+            <div class="video"><video data-autoplay muted loop playsinline preload="auto" width="336" height="268" poster="assets/sesame-poster.jpg" aria-label="The robot pours sesame from a glass container into a cup on a scale."><source src="assets/sesame.mp4" type="video/mp4"></video></div>
+            <p><strong>Sesame</strong><span>−0.3 g</span></p>
+          </li>
+          <li>
+            <div class="video"><video data-autoplay muted loop playsinline preload="auto" width="336" height="268" poster="assets/sugar-poster.jpg" aria-label="The robot pours sugar from a glass container into a cup on a scale."><source src="assets/sugar.mp4" type="video/mp4"></video></div>
+            <p><strong>Sugar</strong><span>−0.8 g</span></p>
+          </li>
+          <li>
+            <div class="video"><video data-autoplay muted loop playsinline preload="auto" width="336" height="268" poster="assets/rice-poster.jpg" aria-label="The robot pours rice from a glass container into a cup on a scale."><source src="assets/rice.mp4" type="video/mp4"></video></div>
+            <p><strong>Rice</strong><span>−0.7 g</span></p>
+          </li>
+          <li>
+            <div class="video"><video data-autoplay muted loop playsinline preload="auto" width="336" height="268" poster="assets/salt-poster.jpg" aria-label="The robot pours salt from a glass container into a cup on a scale."><source src="assets/salt.mp4" type="video/mp4"></video></div>
+            <p><strong>Salt</strong><span>0.0 g</span></p>
+          </li>
+        </ul>
+        <figcaption>Pouring 50 g of six powders, 5× speed. The number is the final error.</figcaption>
+      </figure>
+    </section>
+
+    <section id="framework" class="project-section" aria-labelledby="framework-title">
+      <div class="section-head"><h2 id="framework-title">Framework</h2></div>
+      <div class="prose">
+        <p>Powder flow is hard to simulate, so the simulator itself is learned from real pours. The same model then plans each pour on the robot and keeps learning from every run.</p>
+      </div>
+
+      <div class="phase">
+        <h3 class="phase-name">Pretraining</h3>
+        <ol class="steps">
+          <li class="step">
+            <h4 class="step-name"><span>1</span>Automatic data collection</h4>
+            <div class="step-media">
+              <video data-autoplay muted loop playsinline controls preload="none" width="960" height="540" poster="assets/data-collection-poster.jpg" aria-label="One robot pours powder into a cup on a scale; the other returns the cup's contents to a dispenser, which refills the container for the next pour. 5× speed."><source src="assets/data-collection.mp4" type="video/mp4"></video>
+            </div>
+            <p>Two robots pour, weigh and refill without supervision, for about 12 hours per powder (video at 5× speed).</p>
+          </li>
+          <li class="step">
+            <h4 class="step-name"><span>2</span>World model</h4>
+            <div class="step-media step-media-split">
+              <div class="step-photos">
+                <img src="assets/pile-flour.jpg" width="440" height="206" alt="Steep pile of flour" loading="lazy" />
+                <img src="assets/pile-cocoa.jpg" width="440" height="206" alt="Pile of cocoa" loading="lazy" />
+                <img src="assets/pile-rice.jpg" width="440" height="206" alt="Shallow pile of rice" loading="lazy" />
+              </div>
+              <svg class="graph" viewBox="0 0 266 250" role="img" aria-label="Five models each predict a distribution over the mass of the next pour; their mean is the prediction.">
+                  <path class="mean-fill" d="M29.6,198.0 33.5,197.9 37.3,197.9 41.2,197.7 45.1,197.5 48.9,197.2 52.8,196.7 56.7,195.8 60.5,194.6 64.4,192.9 68.3,190.5 72.1,187.3 76.0,183.2 79.9,178.2 83.7,172.1 87.6,165.1 91.5,157.3 95.3,148.9 99.2,140.5 103.1,132.4 106.9,125.2 110.8,119.3 114.7,115.0 118.5,112.5 122.4,111.8 126.3,112.6 130.1,114.8 134.0,118.0 137.9,122.0 141.7,126.7 145.6,132.0 149.5,137.6 153.3,143.6 157.2,149.7 161.1,155.9 164.9,162.0 168.8,167.7 172.7,173.1 176.5,177.9 180.4,182.2 184.3,185.8 188.1,188.8 192.0,191.3 195.9,193.2 199.7,194.7 203.6,195.7 207.5,196.5 211.3,197.1 215.2,197.4 219.1,197.7 222.9,197.8 226.8,197.9 230.7,197.9 234.5,198.0 238.4,198.0 L238.4,198 L29.6,198Z" />
+                  <path class="member" d="M29.6,197.8 33.5,197.7 37.3,197.4 41.2,196.9 45.1,195.9 48.9,194.5 52.8,192.2 56.7,188.7 60.5,183.7 64.4,177.0 68.3,168.2 72.1,157.3 76.0,144.5 79.9,130.3 83.7,115.7 87.6,101.6 91.5,89.4 95.3,80.3 99.2,75.2 103.1,74.7 106.9,78.9 110.8,87.3 114.7,99.0 118.5,112.8 122.4,127.4 126.3,141.7 130.1,154.8 134.0,166.1 137.9,175.4 141.7,182.5 145.6,187.8 149.5,191.6 153.3,194.1 157.2,195.7 161.1,196.7 164.9,197.3 168.8,197.6 172.7,197.8 176.5,197.9 180.4,198.0 184.3,198.0 188.1,198.0 192.0,198.0 195.9,198.0 199.7,198.0 203.6,198.0 207.5,198.0 211.3,198.0 215.2,198.0 219.1,198.0 222.9,198.0 226.8,198.0 230.7,198.0 234.5,198.0 238.4,198.0" />
+                  <path class="member" d="M29.6,198.0 33.5,198.0 37.3,198.0 41.2,198.0 45.1,198.0 48.9,197.9 52.8,197.9 56.7,197.7 60.5,197.3 64.4,196.6 68.3,195.3 72.1,192.9 76.0,189.0 79.9,182.9 83.7,173.9 87.6,161.6 91.5,145.9 95.3,127.2 99.2,107.0 103.1,87.0 106.9,69.8 110.8,57.5 114.7,52.2 118.5,54.5 122.4,64.1 126.3,79.7 130.1,98.8 134.0,119.2 137.9,138.7 141.7,155.7 145.6,169.4 149.5,179.7 153.3,186.9 157.2,191.6 161.1,194.5 164.9,196.2 168.8,197.1 172.7,197.6 176.5,197.8 180.4,197.9 184.3,198.0 188.1,198.0 192.0,198.0 195.9,198.0 199.7,198.0 203.6,198.0 207.5,198.0 211.3,198.0 215.2,198.0 219.1,198.0 222.9,198.0 226.8,198.0 230.7,198.0 234.5,198.0 238.4,198.0" />
+                  <path class="member" d="M29.6,198.0 33.5,198.0 37.3,197.9 41.2,197.9 45.1,197.8 48.9,197.6 52.8,197.3 56.7,196.8 60.5,196.0 64.4,194.8 68.3,193.1 72.1,190.6 76.0,187.2 79.9,182.7 83.7,176.9 87.6,169.7 91.5,161.2 95.3,151.5 99.2,140.9 103.1,129.8 106.9,119.0 110.8,109.1 114.7,100.7 118.5,94.6 122.4,91.3 126.3,91.0 130.1,93.7 134.0,99.3 137.9,107.2 141.7,116.9 145.6,127.6 149.5,138.7 153.3,149.4 157.2,159.3 161.1,168.1 164.9,175.6 168.8,181.6 172.7,186.4 176.5,190.0 180.4,192.7 184.3,194.5 188.1,195.8 192.0,196.7 195.9,197.2 199.7,197.5 203.6,197.7 207.5,197.9 211.3,197.9 215.2,198.0 219.1,198.0 222.9,198.0 226.8,198.0 230.7,198.0 234.5,198.0 238.4,198.0" />
+                  <path class="member" d="M29.6,198.0 33.5,198.0 37.3,198.0 41.2,198.0 45.1,198.0 48.9,198.0 52.8,198.0 56.7,198.0 60.5,198.0 64.4,198.0 68.3,197.9 72.1,197.8 76.0,197.6 79.9,197.1 83.7,196.3 87.6,195.0 91.5,192.8 95.3,189.4 99.2,184.3 103.1,177.1 106.9,167.5 110.8,155.3 114.7,140.9 118.5,124.9 122.4,108.4 126.3,92.8 130.1,79.7 134.0,70.6 137.9,66.7 141.7,68.4 145.6,75.5 149.5,87.2 153.3,101.9 157.2,118.3 161.1,134.7 164.9,149.8 168.8,162.9 172.7,173.5 176.5,181.7 180.4,187.5 184.3,191.6 188.1,194.2 192.0,195.9 195.9,196.9 199.7,197.4 203.6,197.7 207.5,197.9 211.3,197.9 215.2,198.0 219.1,198.0 222.9,198.0 226.8,198.0 230.7,198.0 234.5,198.0 238.4,198.0" />
+                  <path class="member" d="M29.6,198.0 33.5,198.0 37.3,198.0 41.2,198.0 45.1,198.0 48.9,198.0 52.8,198.0 56.7,198.0 60.5,198.0 64.4,198.0 68.3,198.0 72.1,198.0 76.0,197.9 79.9,197.8 83.7,197.7 87.6,197.4 91.5,197.0 95.3,196.3 99.2,195.2 103.1,193.4 106.9,190.9 110.8,187.2 114.7,182.3 118.5,175.9 122.4,167.8 126.3,158.0 130.1,146.9 134.0,134.7 137.9,122.2 141.7,110.1 145.6,99.4 149.5,91.0 153.3,85.6 157.2,83.7 161.1,85.6 164.9,91.0 168.8,99.4 172.7,110.1 176.5,122.2 180.4,134.7 184.3,146.9 188.1,158.0 192.0,167.8 195.9,175.9 199.7,182.3 203.6,187.2 207.5,190.9 211.3,193.4 215.2,195.2 219.1,196.3 222.9,197.0 226.8,197.4 230.7,197.7 234.5,197.8 238.4,197.9" />
+                  <path class="mean" d="M29.6,198.0 33.5,197.9 37.3,197.9 41.2,197.7 45.1,197.5 48.9,197.2 52.8,196.7 56.7,195.8 60.5,194.6 64.4,192.9 68.3,190.5 72.1,187.3 76.0,183.2 79.9,178.2 83.7,172.1 87.6,165.1 91.5,157.3 95.3,148.9 99.2,140.5 103.1,132.4 106.9,125.2 110.8,119.3 114.7,115.0 118.5,112.5 122.4,111.8 126.3,112.6 130.1,114.8 134.0,118.0 137.9,122.0 141.7,126.7 145.6,132.0 149.5,137.6 153.3,143.6 157.2,149.7 161.1,155.9 164.9,162.0 168.8,167.7 172.7,173.1 176.5,177.9 180.4,182.2 184.3,185.8 188.1,188.8 192.0,191.3 195.9,193.2 199.7,194.7 203.6,195.7 207.5,196.5 211.3,197.1 215.2,197.4 219.1,197.7 222.9,197.8 226.8,197.9 230.7,197.9 234.5,198.0 238.4,198.0" />
+                  <path class="axis" d="M18,198H250" />
+                  <text class="label" x="250" y="46" text-anchor="end">5-model ensemble</text>
+                  <text class="label" x="134" y="222" text-anchor="middle">Mass of the next pour</text>
+              </svg>
+            </div>
+            <p>From the powder’s properties and recent pours, it predicts how much the next pour will release. The policy is trained inside it.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="phase phase-deploy">
+        <h3 class="phase-name">Deployment</h3>
+        <ol class="steps steps-loop" start="3">
+          <li class="step">
+            <h4 class="step-name"><span>3</span>Planning</h4>
+            <div class="step-media step-media-split">
+              <div class="step-photos">
+                <video data-autoplay muted loop playsinline preload="none" width="276" height="388" poster="assets/planning-poster.jpg" aria-label="The robot tilts and shakes a container of salt over a cup on a scale."><source src="assets/planning.mp4" type="video/mp4"></video>
+              </div>
+              <svg class="graph" viewBox="0 0 266 250" role="img" aria-label="Candidate pour sequences rolled out in the world model: some overshoot the target mass, some fall short, and the best one ends just at the target.">
+                  <rect class="band" x="30" y="83" width="185" height="18" />
+                  <path class="target" d="M30,92H215" />
+                  <polyline class="candidate" points="30,200.0 67,127.7 104,86.0 141,61.9 178,48.0 215,40.0" />
+                  <polyline class="candidate" points="30,200.0 67,136.7 104,100.2 141,79.2 178,67.0 215,60.0" />
+                  <polyline class="candidate" points="30,200.0 67,160.2 104,137.3 141,124.0 178,116.4 215,112.0" />
+                  <polyline class="candidate" points="30,200.0 67,168.4 104,150.1 141,139.6 178,133.5 215,130.0" />
+                  <polyline class="candidate" points="30,200.0 67,178.3 104,165.8 141,158.6 178,154.4 215,152.0" />
+                  <g class="best"><polyline points="30,200.0 67,152.5 104,125.2 141,109.4 178,100.3 215,95.0" /><circle cx="67" cy="152.5" r="3.2" /><circle cx="104" cy="125.2" r="3.2" /><circle cx="141" cy="109.4" r="3.2" /><circle cx="178" cy="100.3" r="3.2" /><circle cx="215" cy="95.0" r="3.2" /></g>
+                  <path class="axis" d="M30,30V200H215" />
+                  <text class="label" x="30" y="22">Dispensed mass</text>
+                  <text class="label" x="122" y="222" text-anchor="middle">Pours</text>
+                  <text class="label" x="36" y="77">Target</text>
+                  <text class="label label-best" x="222" y="99">Best</text>
+              </svg>
+            </div>
+            <p>The policy proposes pours and the world model predicts their outcomes. The robot executes the best one, with overshoot penalized.</p>
+          </li>
+          <li class="step">
+            <h4 class="step-name"><span>4</span>Dynamics fine-tuning</h4>
+            <div class="step-media step-media-split">
+              <div class="step-photos">
+                <figure><img src="assets/sugar-dry.jpg" width="356" height="258" alt="" loading="lazy" /><figcaption>Dry sugar</figcaption></figure>
+                <figure><img src="assets/sugar-humid.jpg" width="356" height="258" alt="" loading="lazy" /><figcaption>Humid sugar</figcaption></figure>
+              </div>
+              <svg class="graph" viewBox="0 0 266 250" role="img" aria-label="Pouring 80 g of humid sugar: 55.7 g without fine-tuning, 79.1 g with it.">
+                  <rect class="bar" x="48" y="102.5" width="64" height="97.5" />
+                  <rect class="bar bar-tuned" x="154" y="61.6" width="64" height="138.4" />
+                  <path class="target" d="M18,60H250" />
+                  <path class="axis" d="M18,200H250" />
+                  <text class="label" x="18" y="50">Target 80 g</text>
+                  <text class="value" x="80" y="126" text-anchor="middle">55.7 g</text>
+                  <text class="value" x="186" y="85" text-anchor="middle">79.1 g</text>
+                  <text class="label" x="80" y="222" text-anchor="middle">No fine-tuning</text>
+                  <text class="label" x="186" y="222" text-anchor="middle">Fine-tuned</text>
+              </svg>
+            </div>
+            <p>Each run updates the world model, so it follows changes such as humidity. The policy is not retrained.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="../../assets/js/layout.js"></script>
+  <script>
+    // Highlight the section nav link for the section at the top of the viewport.
+    (() => {
+      const links = [...document.querySelectorAll('.project-nav a')];
+      const sections = links.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+      let queued = false;
+      function update() {
+        const threshold = window.innerHeight * 0.35;
+        let active = sections[0];
+        sections.forEach((section) => { if (section.getBoundingClientRect().top <= threshold) active = section; });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) active = sections[sections.length - 1];
+        links.forEach((link) => {
+          if (link.getAttribute('href') === `#${active.id}`) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        queued = false;
+      }
+      window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+
+    // Play the muted clips only while they are on screen. With reduced motion
+    // requested they stay on their posters until the visitor presses play.
+    (() => {
+      const clips = [...document.querySelectorAll('video[data-autoplay]')];
+      if (!clips.length || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) target.play().catch(() => {});
+          else target.pause();
+        });
+      }, { threshold: 0.25 });
+      clips.forEach((clip) => observer.observe(clip));
+    })();
+  </script>
+</body>
+</html>

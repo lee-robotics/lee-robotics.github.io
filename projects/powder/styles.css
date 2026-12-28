@@ -1,0 +1,305 @@
+/* Powder dispensing project page. Tokens, shell and the shared project-page
+   furniture come from ../../assets/css/styles.css; only page-specific rules
+   live here. */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Lead figure: one clip per powder, the name and the final error under each. */
+.powders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.powders .video {
+  aspect-ratio: 336 / 268;
+}
+
+.powders video {
+  object-fit: cover;
+}
+
+.powders p {
+  display: flex;
+  justify-content: space-between;
+  margin: 5px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.powders strong {
+  font-weight: 500;
+}
+
+.powders span {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-secondary);
+}
+
+/* Framework: two phases of two steps each. --phase colours the step names,
+   the arrows and the highlighted curves. */
+.phase {
+  --phase: var(--color-accent);
+  --step-gap: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phase-deploy {
+  --phase: #c8232c;
+}
+
+.phase-name {
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--phase);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--step-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  border: 1px solid var(--color-line);
+  border-top: 0;
+}
+
+.step-name {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 7px 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: #fff;
+  background: var(--phase);
+}
+
+.step-name span {
+  opacity: 0.75;
+}
+
+.step > p {
+  margin: 0;
+  padding: 10px 12px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-secondary);
+  text-wrap: pretty;
+}
+
+.step-media {
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--color-line);
+  overflow: hidden;
+}
+
+.step-media video,
+.step-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Photos on the left, a graph on the right. */
+.step-media-split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.step-photos {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-height: 0;
+  background: #000;
+}
+
+.step-photos > * {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.step-photos figure {
+  position: relative;
+  margin: 0;
+}
+
+.step-photos figcaption {
+  position: absolute;
+  top: 5px;
+  left: 9px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #fff;
+}
+
+/* Graphs. */
+.graph {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.graph path,
+.graph polyline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.graph .axis {
+  stroke: var(--color-text);
+  stroke-width: 1;
+}
+
+.graph .member {
+  stroke: var(--phase);
+  stroke-width: 1;
+  opacity: 0.4;
+}
+
+.graph .mean-fill {
+  fill: color-mix(in srgb, var(--phase) 14%, transparent);
+}
+
+.graph .mean {
+  stroke: var(--phase);
+  stroke-width: 2.5;
+}
+
+.graph .candidate {
+  stroke: var(--color-text);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+.graph .best polyline {
+  stroke: var(--phase);
+  stroke-width: 2.5;
+}
+
+.graph .best circle {
+  fill: var(--phase);
+}
+
+.graph .band {
+  fill: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.graph .target {
+  stroke: var(--color-text);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  stroke-linecap: butt;
+}
+
+.graph .bar {
+  fill: color-mix(in srgb, var(--color-text) 45%, #fff);
+}
+
+.graph .bar-tuned {
+  fill: var(--phase);
+}
+
+.graph text {
+  font-family: var(--font-body);
+  font-size: 13px;
+  fill: var(--color-secondary);
+}
+
+.graph .label-best {
+  font-weight: 700;
+  fill: var(--phase);
+}
+
+.graph .value {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #fff;
+}
+
+/* Arrows across the gap between the two steps, level with their names: one
+   for the pretraining order, one each way for the deployment loop. */
+.step + .step::before,
+.steps-loop .step + .step::after {
+  content: '';
+  position: absolute;
+  left: calc(4px - var(--step-gap));
+  width: calc(var(--step-gap) - 9px);
+  height: 9px;
+  background:
+    linear-gradient(var(--phase), var(--phase)) center / 100% 1px no-repeat;
+}
+
+.step + .step::before {
+  top: 13px;
+  --head: polygon(0 4px, calc(100% - 7px) 4px, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, calc(100% - 7px) 5px, 0 5px);
+  background: var(--phase);
+  clip-path: var(--head);
+}
+
+.steps-loop .step + .step::before {
+  top: 6px;
+}
+
+.steps-loop .step + .step::after {
+  top: 20px;
+  background: var(--phase);
+  clip-path: polygon(100% 4px, 7px 4px, 7px 0, 0 50%, 7px 100%, 7px 5px, 100% 5px);
+}
+
+@media (max-width: 640px) {
+  .powders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step-media-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  /* The arrows turn to point down (and back up) between stacked steps. */
+  .step + .step::before,
+  .steps-loop .step + .step::before,
+  .steps-loop .step + .step::after {
+    top: calc(-0.5 * var(--step-gap) - 4px);
+    left: calc(50% - 0.5 * (var(--step-gap) - 9px));
+    transform: rotate(90deg);
+  }
+
+  .steps-loop .step + .step::before {
+    margin-left: -8px;
+  }
+
+  .steps-loop .step + .step::after {
+    margin-left: 8px;
+  }
+}
