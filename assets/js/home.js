@@ -13,9 +13,30 @@ function renderHeroCopy(url) {
       const kicker = document.getElementById('heroKicker');
       const title = document.getElementById('heroTitle');
       if (kicker) kicker.textContent = meta.kicker || '';
-      if (title) title.textContent = meta.title || '';
+      if (title) {
+        title.textContent = meta.title || '';
+        keepOnOneLine(title);
+      }
     })
     .catch(() => {});
+}
+
+/**
+ * Keep the headline on one line: it is set not to wrap, and when the column
+ * is narrower than the text the font size is scaled down to fit.
+ */
+function keepOnOneLine(el) {
+  const fit = () => {
+    el.style.fontSize = '';
+    const overflow = el.scrollWidth / el.clientWidth;
+    if (overflow > 1) {
+      const size = parseFloat(getComputedStyle(el).fontSize) / overflow;
+      el.style.fontSize = `${Math.floor(size * 10) / 10}px`;
+    }
+  };
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  new ResizeObserver(fit).observe(el.parentElement);
 }
 
 function renderAbout(url) {

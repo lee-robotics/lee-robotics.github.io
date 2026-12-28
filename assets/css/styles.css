@@ -296,9 +296,11 @@ h2 {
 }
 
 .hero-text h1 {
-  font-size: clamp(28px, 4vw, 36px);
+  /* One line at every width: home.js scales the size down when the column is narrower than the text. */
+  font-size: 36px;
   line-height: 1.08;
-  text-wrap: pretty;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 .about-body {
