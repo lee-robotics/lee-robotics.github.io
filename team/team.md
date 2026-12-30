@@ -4,7 +4,6 @@ Meta: Pangyo
 ## Joonho Lee
 Image: media/team_pic/joonho.jpeg
 Link: [Google Scholar](https://scholar.google.com/citations?user=6Htb7swAAAAJ&hl=en)
-Profile: profile.html
 
 ## Yunho Kim
 Image: media/team_pic/yoonho.jpeg
@@ -30,5 +29,5 @@ Image: media/team_pic/geontae.jpg
 Image: media/team_pic/seungmin.jpg
 
 ### Partner labs
-- [Robotics Lab.](http://rnb.postech.ac.kr/) | POSTECH | media/partner_logos/postech.svg
+- [Robotics Laboratory](https://rnb.postech.ac.kr/) | POSTECH | media/partner_logos/postech.svg
 - [Sehoon Ha](https://faculty.cc.gatech.edu/~sha9/) | Georgia Tech | media/partner_logos/gatech.svg

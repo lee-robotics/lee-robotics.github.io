@@ -54,8 +54,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Barlow+Condensed:wght@600&display=swap" />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@600&display=swap" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261230d" />
 </head>
 <body>
   <div id="siteHeader"></div>
@@ -75,9 +75,17 @@
       </div>
     </section>
     <section class="mosaic" id="profileMosaic"></section>
-    <section class="two-col" id="profileCareer"></section>
-    <section class="two-col" id="profileFundingAwards"></section>
-    <section class="section-rows" id="profileService"></section>
+    <div class="profile-columns">
+      <div class="profile-col">
+        <section class="section-rows" id="profileExperience"></section>
+        <section class="section-rows" id="profileFunding"></section>
+        <section class="section-rows" id="profileService"></section>
+      </div>
+      <div class="profile-col">
+        <section class="section-rows" id="profileEducation"></section>
+        <section class="section-rows" id="profileAwards"></section>
+      </div>
+    </div>
     <section class="section-rows" id="profilePubs"></section>
     <section class="section-rows" id="profileMentored"></section>
     <section class="section-rows" id="profileStudents"></section>
@@ -86,8 +94,8 @@
 
   <div id="siteFooter"></div>
 
-  <script src="assets/js/layout.js"></script>
-  <script src="assets/js/shared.js"></script>
-  <script src="assets/js/profile.js"></script>
+  <script src="assets/js/layout.js?v=20261230d"></script>
+  <script src="assets/js/shared.js?v=20261230d"></script>
+  <script src="assets/js/profile.js?v=20261230d"></script>
 </body>
 </html>

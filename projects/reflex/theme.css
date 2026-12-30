@@ -4,7 +4,7 @@
    names styles.css uses. Save and refresh; no rebuild needed for CSS. */
 :root {
   --font-family: var(--font-body);
-  --body-font-size: 15px;
+  --body-font-size: 16px;
   --line-height: 1.6;
   --reading-width: none;       /* prose fills the column, like the rest of the site */
 
@@ -20,10 +20,10 @@
   --section-font-size: 24px;
   --subheading-font-size: 20px;
   --subsubheading-font-size: 16px;
-  --evidence-heading-font-size: 15px;
-  --label-font-size: 13px;
-  --caption-font-size: 13px;
-  --small-font-size: 13px;
+  --evidence-heading-font-size: 16px;
+  --label-font-size: 14px;
+  --caption-font-size: 14px;
+  --small-font-size: 14px;
   --text-align: left;
 
   --paragraph-gap: 12px;

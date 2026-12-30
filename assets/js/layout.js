@@ -2,17 +2,16 @@
 // Pages in sub-folders (projects/<name>/index.html) load this script from ../../;
 // the partials are fetched from that same root and their relative links rebased.
 
-const SITE_ROOT = (() => {
+// The partials take the ?v= of this script, so a new version also refreshes them.
+const [, SITE_ROOT = '', PARTIAL_QUERY = ''] = (() => {
   const src = (document.currentScript && document.currentScript.getAttribute('src')) || '';
-  const match = src.match(/^(.*?)assets\/js\/layout\.js/);
-  return match ? match[1] : '';
+  return src.match(/^(.*?)assets\/js\/layout\.js(\?.*)?$/) || [];
 })();
 
 function markCurrentNav(container) {
   const file = window.location.pathname.split('/').pop() || 'index.html';
-  // The home page marks no link as current (the design leaves Home unmarked
-  // even though "Team" now points there); other pages mark their own link.
-  if (file === 'index.html') return;
+  // Project pages are index.html files too, but their links are rebased to
+  // ../../index.html by now, so "Home" is marked on the home page only.
   container.querySelectorAll('nav a').forEach((link) => {
     if (link.getAttribute('href') === file) link.setAttribute('aria-current', 'page');
   });
@@ -32,7 +31,7 @@ function rebaseLinks(container) {
 function loadPartial(hostId, path, onLoad) {
   const host = document.getElementById(hostId);
   if (!host) return;
-  fetch(SITE_ROOT + path)
+  fetch(SITE_ROOT + path + PARTIAL_QUERY)
     .then((res) => (res.ok ? res.text() : Promise.reject(new Error(res.status))))
     .then((markup) => {
       host.innerHTML = markup;

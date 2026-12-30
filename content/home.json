@@ -18,8 +18,7 @@
   "piCard": {
     "href": "profile.html",
     "photo": "media/team_pic/joonho_head.jpg",
-    "name": "PI: Joonho Lee",
-    "cta": "Profile →"
+    "cta": "PI profile"
   },
   "fallbackThumbnail": "media/hero/eir_gemini.jpg"
 }

@@ -123,10 +123,12 @@ function renderMosaic(profile) {
   observeVideos(host);
 }
 
-// ---- Two-column list blocks -------------------------------------------------
+// ---- Two columns of short lists ----------------------------------------------
+// Left: experience, funding, service. Right: education, awards. The columns
+// run independently, so a short list leaves no gap beside a long one.
 
-function dateRow(when, primary, secondary, dateClass = 'date-120', note = '') {
-  const row = el('div', `dated-row ${dateClass}`);
+function dateRow(when, primary, secondary, note = '') {
+  const row = el('div', 'dated-row');
   row.appendChild(el('div', 'dated-row-when', when));
   const body = el('div');
   body.appendChild(el('div', 'dated-row-primary', primary));
@@ -136,40 +138,36 @@ function dateRow(when, primary, secondary, dateClass = 'date-120', note = '') {
   return row;
 }
 
-function column(title, rows) {
-  const col = el('div', 'section-rows');
-  col.appendChild(headWithMeta(title));
-  rows.forEach((row) => col.appendChild(row));
-  return col;
+/** Fill a section with its heading and rows; without rows the section is hidden. */
+function fillSection(hostId, title, rows) {
+  const host = document.getElementById(hostId);
+  if (!host) return;
+  if (!rows.length) { host.hidden = true; return; }
+  host.appendChild(headWithMeta(title));
+  rows.forEach((row) => host.appendChild(row));
 }
 
 function renderCareer(profile) {
-  const host = document.getElementById('profileCareer');
-  if (!host) return;
-  if (sectionHidden(profile, 'career')) { host.hidden = true; return; }
-  host.appendChild(column('Experience',
-    visible(profile.experience).map((w) => dateRow(w.when, w.org, w.role))));
-  host.appendChild(column('Education',
-    visible(profile.education).map((e) => dateRow(e.when, e.org, e.degree, 'date-120', e.note))));
+  const hidden = sectionHidden(profile, 'career');
+  fillSection('profileExperience', 'Experience',
+    hidden ? [] : visible(profile.experience).map((w) => dateRow(w.when, w.org, w.role)));
+  fillSection('profileEducation', 'Education',
+    hidden ? [] : visible(profile.education).map((e) => dateRow(e.when, e.org, e.degree, e.note)));
 }
 
 // ---- Service & teaching ------------------------------------------------------
 
 function renderService(profile) {
-  const host = document.getElementById('profileService');
-  if (!host) return;
   const items = sectionHidden(profile, 'service') ? [] : visible(profile.service);
-  if (!items.length) { host.hidden = true; return; }
-  host.appendChild(headWithMeta('Service & teaching'));
-  items.forEach((s) => host.appendChild(dateRow(s.when || '', s.title, s.org)));
+  fillSection('profileService', 'Service & teaching',
+    items.map((s) => dateRow(s.when || '', s.title, s.org)));
 }
 
-// ---- Funding and awards (side by side) ---------------------------------------
+// ---- Funding and awards -------------------------------------------------------
 
-function buildFundingColumn(grants) {
-  const col = el('div', 'section-rows');
-  col.appendChild(headWithMeta('Funding'));
-  grants.forEach((g) => {
+function renderFunding(profile) {
+  const grants = sectionHidden(profile, 'funding') ? [] : visible(profile.funding);
+  fillSection('profileFunding', 'Funding', grants.map((g) => {
     const row = el('div', 'funding-row');
     row.appendChild(el('div', 'dated-row-when', g.when || ''));
     const body = el('div', 'funding-body');
@@ -186,30 +184,21 @@ function buildFundingColumn(grants) {
       body.appendChild(line);
     }
     row.appendChild(body);
-    col.appendChild(row);
-  });
-  return col;
+    return row;
+  }));
 }
 
-function renderFundingAwards(profile) {
-  const host = document.getElementById('profileFundingAwards');
-  if (!host) return;
-  const grants = sectionHidden(profile, 'funding') ? [] : visible(profile.funding);
+function renderAwards(profile) {
   const awards = sectionHidden(profile, 'awards') ? [] : visible(profile.awards);
-  if (grants.length) host.appendChild(buildFundingColumn(grants));
-  if (awards.length) {
-    host.appendChild(column('Awards',
-      awards.map((h) => {
-        const row = dateRow(String(h.year), h.title, h.by, 'date-48');
-        // After the awarding body: "link" is the official award page or list,
-        // "article" a news article about it.
-        const by = row.querySelector('.dated-row-secondary');
-        if (by && h.link) by.append(' · ', externalLink('Link', h.link));
-        if (by && h.article) by.append(' · ', externalLink('Article', h.article));
-        return row;
-      })));
-  }
-  if (!grants.length && !awards.length) host.hidden = true;
+  fillSection('profileAwards', 'Awards', awards.map((h) => {
+    const row = dateRow(String(h.year), h.title, h.by);
+    // After the awarding body: "link" is the official award page or list,
+    // "article" a news article about it.
+    const by = row.querySelector('.dated-row-secondary');
+    if (by && h.link) by.append(' · ', externalLink('Link', h.link));
+    if (by && h.article) by.append(' · ', externalLink('Article', h.article));
+    return row;
+  }));
 }
 
 function renderStudents(profile) {
@@ -332,32 +321,30 @@ function renderTalks(profile) {
   const talks = sectionHidden(profile, 'talks') ? [] : visible(profile.talks);
   if (!talks.length) { host.hidden = true; return; }
 
-  // Talks marked "selected": true are shown; the full list sits behind a toggle.
-  // With nothing marked, every talk is shown and there is no toggle.
-  const selected = talks.filter((t) => t.selected === true);
-  const collapsible = selected.length > 0 && selected.length < talks.length;
-  const heading = el('h2', '', collapsible ? 'Talks' : 'Invited talks & lectures');
+  // Closed by default, like the student papers: only the heading shows until
+  // the toggle opens the full list.
   const head = el('div', 'section-head');
-  head.appendChild(heading);
-  if (collapsible) {
-    const toggle = el('button', 'section-head-link section-toggle');
-    toggle.type = 'button';
-    const sync = (expanded) => {
-      toggle.setAttribute('aria-expanded', String(expanded));
-      toggle.textContent = expanded ? 'Show selected' : `Full list (${talks.length}) →`;
-      host.querySelectorAll('.talk-row-extra').forEach((row) => { row.hidden = !expanded; });
-    };
-    toggle.addEventListener('click', () => sync(toggle.getAttribute('aria-expanded') !== 'true'));
-    head.appendChild(toggle);
-    host.appendChild(head);
-    queueMicrotask(() => sync(false));
-  } else {
-    head.appendChild(el('span', 'section-meta', `${talks.length} talk${talks.length === 1 ? '' : 's'}`));
-    host.appendChild(head);
-  }
+  head.appendChild(el('h2', '', 'Talks'));
+  const toggle = el('button', 'section-head-link section-toggle');
+  toggle.type = 'button';
+  toggle.setAttribute('aria-controls', 'profileTalksList');
+  head.appendChild(toggle);
+  host.appendChild(head);
+
+  const list = el('div');
+  list.id = 'profileTalksList';
+  host.appendChild(list);
+
+  const sync = (expanded) => {
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.textContent = expanded ? 'Hide list' : `Show list (${talks.length}) →`;
+    list.hidden = !expanded;
+  };
+  toggle.addEventListener('click', () => sync(toggle.getAttribute('aria-expanded') !== 'true'));
+  sync(false);
 
   talks.forEach((t) => {
-    const row = el('div', collapsible && t.selected !== true ? 'talk-row talk-row-extra' : 'talk-row');
+    const row = el('div', 'talk-row');
     row.appendChild(el('div', 'talk-date', t.date));
     const title = el('div', 'talk-title');
     title.appendChild(el('span', 'talk-title-text', t.title));
@@ -366,7 +353,7 @@ function renderTalks(profile) {
     const venue = el('div', 'talk-venue', t.venue || '');
     if (t.country) venue.appendChild(el('span', 'talk-country', t.country));
     row.appendChild(venue);
-    host.appendChild(row);
+    list.appendChild(row);
   });
 }
 
@@ -377,7 +364,8 @@ fetchJson(PROFILE_URL)
     renderHead(profile);
     renderMosaic(profile);
     renderCareer(profile);
-    renderFundingAwards(profile);
+    renderFunding(profile);
+    renderAwards(profile);
     renderService(profile);
     renderPublications(profile);
     renderMentored(profile);

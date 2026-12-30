@@ -183,10 +183,18 @@ function observeVideos(root) {
   root.querySelectorAll('video').forEach((video) => mediaVisibilityObserver.observe(video));
 }
 
-/** Uppercase meta line: date in accent, authors muted. */
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "2026-12-27" → "Dec 2026"; anything else is shown as written. */
+function formatPostDate(date) {
+  const match = /^(\d{4})-(\d{2})(?:-\d{2})?$/.exec(date);
+  return match && MONTHS[match[2] - 1] ? `${MONTHS[match[2] - 1]} ${match[1]}` : date;
+}
+
+/** Meta line: date in accent, authors muted. */
 function createMetaLine(post, className) {
   const line = el('div', className);
-  if (post.date) line.appendChild(el('span', '', post.date));
+  if (post.date) line.appendChild(el('span', '', formatPostDate(post.date)));
   if (post.authors) line.appendChild(el('span', 'post-row-authors', post.authors));
   return line;
 }

@@ -221,6 +221,7 @@ if (teamContent) {
   Promise.all([fetchText(TEAM_URL), fetchText(HIRING_URL)])
     .then(([teamMd, hiringMd]) => [...parseTeamMarkdown(teamMd), ...parseTeamMarkdown(hiringMd)])
     .then(renderTeamPage)
+    .then(scrollToHash) // home.js: a link to #team needs these blocks to exist
     .catch(() => {
       teamContent.appendChild(el('p', 'list-empty',
         'Add team members in team/team.md and openings in team/hiring.md.'));

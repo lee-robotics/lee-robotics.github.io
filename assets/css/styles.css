@@ -11,6 +11,9 @@
   --color-accent: #0072ce;
   --color-accent-hover: #3d95e0;
 
+  /* Text and marks on the accent band (header, home hero): 4.9:1 on the accent. */
+  --color-on-accent: #ffffff;
+
   /* Text at reduced strength. The lightest step, meta, still has a contrast
      of 4.5:1 (WCAG AA) on white and on the row hover tint; go no lower. */
   --color-body-strong: color-mix(in srgb, var(--color-text) 78%, transparent);
@@ -40,6 +43,10 @@
   --row-gap: 20px;
 }
 
+/* Type scale, in px: 16 body · 14 secondary text · 12 meta, dates and labels
+   (the smallest size; go no lower) · 18 small headings · 20 section headings
+   and card titles · 24 and up for page titles. */
+
 *,
 *::before,
 *::after {
@@ -58,7 +65,7 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
 }
 
@@ -84,8 +91,10 @@ a:hover {
 
 /* ── Shared shell ─────────────────────────────────────────────────────────── */
 
+/* The header is an accent band on every page, with the white mark and white
+   links. On the home page the hero's band continues straight from it. */
 .site-header {
-  border-bottom: 1px solid var(--color-line);
+  background: var(--color-accent);
 }
 
 .site-header-inner {
@@ -114,14 +123,22 @@ a:hover {
   font-size: 14px;
 }
 
-.site-nav a {
-  color: var(--color-text);
+.site-nav a,
+.site-nav a:hover {
+  color: var(--color-on-accent);
   text-decoration: none;
 }
 
+/* On the band, hover and the current page are marked by an underline. */
 .site-nav a:hover,
 .site-nav a[aria-current='page'] {
-  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+/* The focus ring is accent-coloured elsewhere; on the band it is white. */
+.site-header :focus-visible,
+.hero :focus-visible {
+  outline-color: var(--color-on-accent);
 }
 
 .wrap {
@@ -139,10 +156,26 @@ a:hover {
   display: none;
 }
 
+/* No top padding: the hero's accent band starts right under the header. */
 .wrap-home {
   gap: 32px;
-  padding-top: 20px;
+  padding-top: 0;
   padding-bottom: 36px;
+}
+
+/* Section headings and the profile name are set in capitals on every page,
+   like the hero title. Paper titles on project and post pages keep their case. */
+.section-head h2,
+.positions-head h2,
+.wrap-profile .page-title {
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Section headings on every page. */
+.section-head h2,
+.positions-head h2 {
+  font-size: 20px;
 }
 
 /* The profile is a CV: tighter section rhythm than the home page. */
@@ -156,22 +189,49 @@ a:hover {
   border-top: 1px solid var(--color-line);
 }
 
+/* The Neuromeka mark at the left, linking to the company site; beside it the
+   tagline, the company line and the site link, stacked. */
 .site-footer-inner {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 14px var(--content-padding);
+  padding: 18px var(--content-padding);
   display: flex;
-  flex-direction: column; /* tagline, then the company line: together they are wider than the column */
-  gap: 4px;
+  align-items: center;
+  gap: 14px 24px;
   font-size: 12px;
   color: var(--color-muted);
+}
+
+.site-footer-brand {
+  flex: 0 0 auto;
+}
+
+.site-footer-brand img {
+  height: 26px;
+  width: auto;
+}
+
+.site-footer-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.site-footer-link {
+  text-decoration: none;
+}
+
+.site-footer-link:hover {
+  text-decoration: underline;
 }
 
 .site-footer-tagline {
   color: var(--color-text);
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.02em;
 }
 
@@ -192,13 +252,18 @@ h3,
   line-height: 1.1;
 }
 
+/* The profile name, one step under the page title size, on all widths. */
+.wrap-profile .page-title {
+  font-size: 24px;
+}
+
 h2 {
   font-size: 24px;
   line-height: 1.1;
 }
 
 .kicker {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.2;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -220,12 +285,12 @@ h2 {
 }
 
 .section-head-link {
-  font-size: 13px;
+  font-size: 14px;
   text-decoration: none;
   white-space: nowrap;
 }
 
-/* A section-head link that is a button, e.g. "Full list" on the talks. */
+/* A section-head link that is a button, e.g. "Show list" on the talks. */
 .section-toggle {
   padding: 0;
   border: 0;
@@ -260,10 +325,22 @@ h2 {
   margin-bottom: 4px;
 }
 
-.two-col {
+/* Profile: two independent columns of short lists, so that a short list
+   leaves no gap beside a long one. */
+.profile-columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px 40px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 40px;
+}
+
+.profile-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-col > [hidden] {
+  display: none;
 }
 
 .badge {
@@ -275,44 +352,68 @@ h2 {
 
 .list-empty {
   padding: 18px 0;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--color-muted);
 }
 
 /* ── Home: hero + about ───────────────────────────────────────────────────── */
 
-/* Three rows: the image bento, the title row (kicker, then the title with
-   the PI button at its right), and the about copy. The markup has the text
-   first. */
+/* Three rows on the accent band: the image bento, the title block (kicker,
+   then the title across the column), and the about copy with the PI button
+   at its right. The markup has the text first.
+   The band is full-bleed without extra markup: the border-image is a flat
+   accent fill whose outset carries it sideways to the window edges (it adds
+   no layout width, so nothing scrolls) and 1px up under the home header, so
+   that the two read as one block at any zoom level. The plain background
+   under it keeps the white text readable should the border-image not draw;
+   it is clipped to the content box so that it never meets the band's edge. */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
+  padding: 16px 0 28px;
+  background: var(--color-accent) content-box;
+  border-image: linear-gradient(var(--color-accent), var(--color-accent)) fill 0 / 0 / 1px 100vmax 0;
+  color: var(--color-on-accent);
 }
 
 .hero-text {
   grid-row: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px 24px;
-  align-items: end;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .hero-text .kicker {
-  grid-column: 1 / -1;
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: inherit;
 }
 
 .hero-text h1 {
-  /* One line above the phone breakpoint: home.js scales the size down when the column is narrower than the text. */
-  font-size: 36px;
-  line-height: 1.08;
+  /* Capitals, one line across the column above the phone breakpoint: home.js scales the size down when the column is narrower than the text. */
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
   white-space: nowrap;
   min-width: 0;
 }
 
-.about-body {
+/* The about copy with the PI button at its right, level with the copy's last
+   line. On phones the button sits under the copy. */
+.hero-about {
   grid-row: 3;
-  font-size: 15px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px 32px;
+}
+
+.about-body {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 14px;
   line-height: 1.6;
   display: flex;
   flex-direction: column;
@@ -324,9 +425,14 @@ h2 {
   margin: 0;
 }
 
+/* On the band, emphasis is weight alone and links stay white. */
 .about-body strong {
-  color: var(--color-accent);
   font-weight: 700;
+}
+
+.about-body a,
+.about-body a:hover {
+  color: inherit;
 }
 
 /* Image bento, one row in a 4.6:1 frame: the first image is the wide (2.6:1)
@@ -347,22 +453,25 @@ h2 {
   display: none;
 }
 
+/* No hairline here: the band frames the images. */
 .hero-bento img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border: 1px solid var(--color-line);
 }
 
-/* PI button beside the hero title: small photo, name, link text. */
+/* PI button at the right of the about copy: a white pill with a round photo,
+   then the link text in grey (an optional role and name can come before it).
+   The one rounded element on the site; 32px tall. */
 .pi-card {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   padding: 4px 12px 4px 4px;
-  border: 1px solid var(--color-line);
-  background: var(--color-badge-bg);
-  color: inherit;
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-text);
   text-decoration: none;
 }
 
@@ -371,29 +480,48 @@ h2 {
 }
 
 .pi-card:hover {
-  background: color-mix(in srgb, var(--color-accent) 14%, var(--color-bg));
-  color: inherit;
+  background: var(--color-badge-bg);
+  color: var(--color-text);
 }
 
 .pi-card-photo {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
   object-fit: cover;
-  border: 1px solid var(--color-line);
+}
+
+.pi-card-id {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding-right: 4px;
+  white-space: nowrap;
+}
+
+.pi-card-role {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-meta);
 }
 
 .pi-card-name {
-  font-family: var(--font-head);
   font-weight: 600;
-  font-size: 16px;
+  font-size: 12px;
   line-height: 1.2;
 }
 
+/* One line. A line break ("\n") in the text would start a second line and
+   make the pill taller. */
 .pi-card-cta {
-  font-size: 13px;
+  font-weight: 600;
+  font-size: 12px;
   line-height: 1.2;
-  color: var(--color-accent);
-  white-space: nowrap;
+  color: var(--color-muted);
+  white-space: pre;
 }
 
 /* ── Home: research list ──────────────────────────────────────────────────── */
@@ -441,12 +569,8 @@ h2 {
 }
 
 .post-row-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.04em;
   color: var(--color-accent);
 }
 
@@ -463,7 +587,7 @@ h2 {
 
 .post-row-desc {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--color-body-strong);
   text-wrap: pretty;
@@ -527,7 +651,7 @@ h2 {
   height: 100%;
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: 0.04em;
   color: var(--color-meta);
   background: var(--color-hover-row);
@@ -551,7 +675,7 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 14px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .person-links a {
@@ -635,7 +759,7 @@ h2 {
 
 .positions-contact {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--color-body);
 }
 
@@ -661,7 +785,7 @@ h2 {
 }
 
 .position-detail {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--color-body-strong);
 }
@@ -672,7 +796,7 @@ h2 {
 }
 
 .position-location {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.02em;
   padding: 3px 10px;
   background: var(--color-badge-bg);
@@ -715,20 +839,20 @@ h2 {
 }
 
 .profile-role {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--color-muted);
 }
 
 .profile-status {
   margin-top: 2px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--color-status);
 }
 
 .profile-bio {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.6;
   text-wrap: pretty;
 }
@@ -737,7 +861,7 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* Research mosaic: columns of fixed-height rows. profile.js sets the column
@@ -783,7 +907,7 @@ a.mosaic-tile:hover .mosaic-caption-title {
   place-items: center;
   font-family: var(--font-head);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-meta);
@@ -819,23 +943,16 @@ a.mosaic-tile:hover .mosaic-caption-title {
 /* Date-led rows (experience, education, awards). */
 .dated-row {
   display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
   gap: 14px;
   padding: 7px 0;
   border-bottom: 1px solid var(--color-divider);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
 /* Experience / Education: the date column hugs its text ("2018 – 2024") with
    roughly half the gap the 120px handoff column left before the title. */
-.dated-row.date-120 {
-  grid-template-columns: 88px minmax(0, 1fr);
-}
-
-.dated-row.date-48 {
-  grid-template-columns: 48px minmax(0, 1fr);
-}
-
 .dated-row-when {
   color: var(--color-meta);
   font-variant-numeric: tabular-nums;
@@ -856,7 +973,7 @@ a.mosaic-tile:hover .mosaic-caption-title {
   align-items: start;
   padding: 7px 0;
   border-bottom: 1px solid var(--color-divider);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -910,7 +1027,7 @@ a.funding-title:hover {
 }
 
 .pub-year {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--color-meta);
   font-variant-numeric: tabular-nums;
 }
@@ -923,13 +1040,13 @@ a.funding-title:hover {
 
 /* Same weight and size as the lead line of the other CV rows. */
 .pub-title {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.45;
 }
 
 .pub-authors {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
   color: var(--color-body);
 }
@@ -959,7 +1076,7 @@ a.funding-title:hover {
   gap: 14px;
   padding: 7px 0;
   border-bottom: 1px solid var(--color-divider);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -984,7 +1101,7 @@ a.student-name {
   align-items: baseline;
   padding: 7px 0;
   border-bottom: 1px solid var(--color-divider);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
   white-space: nowrap;
 }
@@ -1019,7 +1136,7 @@ a.student-name {
 
 .talk-country {
   margin-left: 8px;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   color: var(--color-meta);
 }
@@ -1033,7 +1150,7 @@ a.student-name {
 }
 
 .post-back {
-  font-size: 13px;
+  font-size: 14px;
   text-decoration: none;
 }
 
@@ -1052,7 +1169,7 @@ a.student-name {
 
 .post-head-desc {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--color-body-strong);
   text-wrap: pretty;
@@ -1062,9 +1179,8 @@ a.student-name {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.04em;
   color: var(--color-accent);
 }
 
@@ -1077,7 +1193,7 @@ a.student-name {
 }
 
 .paper-citation {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--color-body-strong);
 }
@@ -1091,14 +1207,14 @@ a.student-name {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 14px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--color-meta);
 }
 
 /* ── Markdown body ────────────────────────────────────────────────────────── */
 
 .markdown {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -1181,7 +1297,7 @@ a.student-name {
   width: 100%;
   margin: 16px 0;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .markdown th,
@@ -1240,19 +1356,90 @@ a.student-name {
 
 .repo-row p {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--color-body-strong);
 }
 
 .repo-topics {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-meta);
 }
 
 /* ── Responsive ───────────────────────────────────────────────────────────── */
+
+/* ── Touch: larger tap areas ──────────────────────────────────────────────── */
+
+/* The tap area grows past the text without moving anything on the page. */
+@media (max-width: 640px), (pointer: coarse) {
+  .site-nav a,
+  .site-footer-brand,
+  .site-footer-text a,
+  .section-head-link,
+  .post-back,
+  .pi-card,
+  .project-link,
+  .person-links a,
+  .partner-lab-link,
+  .profile-links a,
+  .pub-meta a,
+  .funding-press a,
+  .dated-row-secondary a {
+    position: relative;
+  }
+
+  .site-nav a::after,
+  .site-footer-brand::after,
+  .site-footer-text a::after,
+  .section-head-link::after,
+  .post-back::after,
+  .pi-card::after,
+  .project-link::after,
+  .person-links a::after,
+  .partner-lab-link::after,
+  .profile-links a::after,
+  .pub-meta a::after,
+  .funding-press a::after,
+  .dated-row-secondary a::after {
+    content: '';
+    position: absolute;
+    inset: -6px -5px;
+  }
+
+  .site-nav a::after {
+    inset: -11px -10px;
+  }
+
+  /* The last link is short ("PI"), so it also takes the page margin. */
+  .site-nav a:last-child::after {
+    right: -21px;
+  }
+
+  .site-footer-brand::after,
+  .site-footer-text a::after,
+  .post-back::after {
+    inset: -10px -8px;
+  }
+
+  .section-head-link::after {
+    inset: -13px -8px;
+  }
+
+  .project-link::after {
+    inset: -4px;
+  }
+
+  /* Wrapped links need rows far enough apart for a finger. */
+  .profile-links {
+    row-gap: 12px;
+  }
+
+  .pub-meta {
+    row-gap: 10px;
+  }
+}
 
 @media (max-width: 640px) {
   .wrap {
@@ -1264,19 +1451,53 @@ a.student-name {
     gap: 24px;
   }
 
+  /* The accent band still starts right under the header. */
+  .wrap-home {
+    padding-top: 0;
+  }
+
+  .site-footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* A long heading keeps its line; the link beside it moves under it. */
+  .section-head {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+
   .wrap-profile {
     gap: 24px;
   }
 
-  /* In markup order: title, PI button under it, about copy, image. */
+  /* One column, in CV order: experience, education, funding, awards, service. */
+  .profile-columns {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .profile-col {
+    display: contents;
+  }
+
+  #profileEducation { order: 1; }
+  #profileFunding { order: 2; }
+  #profileAwards { order: 3; }
+  #profileService { order: 4; }
+
+  /* Title, about copy, PI button under it, image. */
   .hero-text,
-  .about-body,
+  .hero-about,
   .hero-bento {
     grid-row: auto;
   }
 
+  .hero {
+    padding: 20px 0 24px;
+  }
+
   .hero-text {
-    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
@@ -1287,8 +1508,16 @@ a.student-name {
     text-wrap: balance;
   }
 
+  .hero-about {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  /* Stacked: copy, then the button. */
+  .about-body,
   .pi-card {
-    justify-self: start;
+    flex: 0 0 auto;
   }
 
   /* Only the wide tile, a little taller. */
@@ -1440,7 +1669,7 @@ a.student-name {
   flex: none;
   padding: 11px 0 9px;
   border-bottom: 2px solid transparent;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-muted);
@@ -1480,7 +1709,7 @@ a.student-name {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 18px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -1492,7 +1721,7 @@ a.student-name {
 
 .project-affiliation {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--color-muted);
 }
@@ -1515,7 +1744,7 @@ a.student-name {
   gap: 6px;
   padding: 6px 12px;
   border: 1px solid var(--color-line);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--color-text);
   text-decoration: none;
 }
@@ -1533,7 +1762,7 @@ a.student-name {
   padding: 6px 12px;
   border: 1px solid var(--color-accent);
   background: var(--color-badge-bg);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--color-accent);
 }
@@ -1550,7 +1779,7 @@ a.student-name {
   padding: 11px 14px;
   border-bottom: 1px solid var(--color-line);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.6;
   letter-spacing: 0;
@@ -1560,7 +1789,7 @@ a.student-name {
 .project-abstract p {
   margin: 0;
   padding: 16px 14px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -1577,11 +1806,11 @@ a.student-name {
 }
 
 .project-section .section-head h2 {
-  font-size: 24px;
+  font-size: 20px;
 }
 
 .prose {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -1662,7 +1891,7 @@ a.student-name {
 .project-figure figcaption,
 .project-caption {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--color-secondary);
 }
@@ -1700,7 +1929,7 @@ a.student-name {
   padding: 11px 14px;
   list-style: none;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--color-accent);
 }

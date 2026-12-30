@@ -234,7 +234,7 @@ html {
 
 .graph text {
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14px;
   fill: var(--color-secondary);
 }
 

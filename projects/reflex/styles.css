@@ -125,7 +125,7 @@ figcaption strong { color: var(--text); }
 .offset-tabs button { flex-shrink: 0; }
 .offset-tabs button[aria-selected="true"] { background: var(--link); border-color: var(--link); color: #fff; }
 .offset-tabs button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.bibtex-code { max-width: var(--reading-width); margin: 0; padding: 16px; overflow-x: auto; background: var(--soft); border: 1px solid var(--line); font-size: 13px; line-height: 1.6; text-align: left; }
+.bibtex-code { max-width: var(--reading-width); margin: 0; padding: 16px; overflow-x: auto; background: var(--soft); border: 1px solid var(--line); font-size: 14px; line-height: 1.6; text-align: left; }
 .result-summary { margin: 24px 0; }
 .result-summary :is(h3, h4, h5) { margin: 0 0 12px; text-align: left; }
 .results-group { margin-top: 38px; }

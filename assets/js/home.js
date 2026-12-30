@@ -76,18 +76,22 @@ function renderHeroBento(images) {
 
 function renderPiCard(card) {
   const host = document.getElementById('piCard');
-  if (!host || !card || !card.name) return;
+  if (!host || !card) return;
   host.innerHTML = '';
   host.href = card.href || 'profile.html';
 
   if (card.photo) {
-    // Decorative: the name is right beside it.
+    // Decorative: the label and link text beside it say what the button is.
     const img = el('img', 'pi-card-photo');
     img.src = card.photo;
     img.alt = '';
     host.appendChild(img);
   }
-  host.appendChild(el('span', 'pi-card-name', card.name));
+  // The optional role ("PI") is a small label; the optional name follows it on the same line.
+  const identity = el('span', 'pi-card-id');
+  if (card.role) identity.appendChild(el('span', 'pi-card-role', card.role));
+  if (card.name) identity.appendChild(el('span', 'pi-card-name', card.name));
+  if (identity.childNodes.length) host.appendChild(identity);
   host.appendChild(el('span', 'pi-card-cta', card.cta || 'PI profile →'));
   host.hidden = false;
 }
@@ -115,7 +119,7 @@ function buildPostRow(post) {
   }
 
   const body = el('div', 'post-row-body');
-  if (post.date) body.appendChild(el('div', 'post-row-meta', post.date));
+  if (post.date) body.appendChild(el('div', 'post-row-meta', formatPostDate(post.date)));
   body.appendChild(el('h3', '', post.title));
   if (post.description) body.appendChild(el('p', 'post-row-desc', post.description));
   if (post.publication) body.appendChild(el('div', 'post-row-publication', cardCitation(post)));
@@ -129,6 +133,25 @@ function renderPosts(posts) {
   posts.forEach((post) => postList.appendChild(buildPostRow(post)));
   observeVideos(postList);
 }
+
+// ---- Section links ----------------------------------------------------------
+
+// The "← Research" links point to index.html#research. Arriving from another
+// page, the browser jumps to the section before the hero and the research list
+// above it have rendered, so the jump is repeated once they have (and once the
+// images are in), unless the visitor has started scrolling in the meantime.
+let visitorScrolled = false;
+['wheel', 'touchstart', 'keydown'].forEach((type) => {
+  window.addEventListener(type, () => { visitorScrolled = true; }, { once: true, passive: true });
+});
+
+function scrollToHash() {
+  if (visitorScrolled || window.location.hash.length < 2) return;
+  const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+  if (target) target.scrollIntoView();
+}
+
+window.addEventListener('load', scrollToHash);
 
 // ---- Boot -------------------------------------------------------------------
 
@@ -144,6 +167,7 @@ loadHomeConfig()
     return loadPosts(config.fallbackThumbnail || '');
   })
   .then(renderPosts)
+  .then(scrollToHash)
   .catch(() => {
     if (postList) {
       postList.appendChild(el('p', 'list-empty',
