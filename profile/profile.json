@@ -1,7 +1,7 @@
 {
   "name": "Joonho Lee",
   "photo": "media/team_pic/joonho.jpeg",
-  "role": "Director, Neuromeka AI Lab",
+  "role": "Director, AI Group, Neuromeka",
   "status": "On military duty (until 2027.05.01, Technical Research Personnel)",
   "bio": "Robotics researcher and hands-on systems engineer, taking robot learning from research to real-world deployment. PhD in legged robotics from ETH Zurich; now leading AI research at Neuromeka.",
   "links": [
@@ -414,7 +414,7 @@
   "awards": [
     {
       "year": "2026",
-      "title": "IDEA Design Award, NAMI.I medical humanoid interface",
+      "title": "International Design Excellence Award (IDEA), NAMI.I medical humanoid interface",
       "by": "Industrial Designers Society of America (IDSA) · with ETRI and Korea University",
       "link": "https://www.idsa.org/awards-recognition/idea/idea-gallery/nami-i/",
       "article": "https://en.sedaily.com/society/2026/09/29/etri-wins-idea-design-award-for-medical-humanoid-interface"
