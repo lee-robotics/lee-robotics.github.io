@@ -1374,6 +1374,7 @@ a.student-name {
 
 /* The tap area grows past the text without moving anything on the page. */
 @media (max-width: 640px), (pointer: coarse) {
+  .brand,
   .site-nav a,
   .site-footer-brand,
   .site-footer-text a,
@@ -1390,6 +1391,7 @@ a.student-name {
     position: relative;
   }
 
+  .brand::after,
   .site-nav a::after,
   .site-footer-brand::after,
   .site-footer-text a::after,
@@ -1417,6 +1419,7 @@ a.student-name {
     right: -21px;
   }
 
+  .brand::after,
   .site-footer-brand::after,
   .site-footer-text a::after,
   .post-back::after {
