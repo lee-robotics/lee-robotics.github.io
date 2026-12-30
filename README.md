@@ -33,7 +33,7 @@ Individual research posts open on `post.html`. Content is markdown-first so upda
 The site is served straight from the `main` branch root of `lee-robotics/lee-robotics.github.io`; there is no build step.
 
 - Repository settings → **Pages** → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)`.
-- Published URL: `https://lee-robotics.github.io/` (a user/organisation site, so it lives at the domain root).
+- Published URL: `https://ai.neuromeka.com/` (custom domain, set in `CNAME`; `https://lee-robotics.github.io/` redirects there).
 - `.nojekyll` at the root tells GitHub to publish the files as-is instead of running Jekyll.
 - All links and fetches are relative, so the site also works under a repository sub-path or a custom domain without any base-URL config. For a custom domain, add a `CNAME` file containing the domain and point the domain's DNS at `lee-robotics.github.io`.
 - Videos are committed as regular files. Do **not** put them in Git LFS: GitHub Pages serves LFS pointer files, not the media.
@@ -45,7 +45,7 @@ Every push to `main` redeploys the site within a minute or two.
 
 ## Search engines
 
-`profile.html` and `index.html` carry canonical URLs, Open Graph tags and JSON-LD (`Person` / `ResearchOrganization`), and the profile header is also present as static HTML so crawlers see the name without running scripts. `robots.txt` and `sitemap.xml` list the pages. After content changes that add pages, regenerate the sitemap entries (posts are listed by file name). To get indexed and ranked for a name search: verify the site in Google Search Console and submit the sitemap, and link to `https://lee-robotics.github.io/profile.html` as the homepage on Google Scholar, LinkedIn, GitHub, ORCID and in paper author footers; links from those profiles are what rank a personal page for a common name.
+`profile.html` and `index.html` carry canonical URLs, Open Graph tags and JSON-LD (`Person` / `ResearchOrganization`), and the profile header is also present as static HTML so crawlers see the name without running scripts. `robots.txt` and `sitemap.xml` list the pages. After content changes that add pages, regenerate the sitemap entries (posts are listed by file name). To get indexed and ranked for a name search: verify the site in Google Search Console and submit the sitemap, and link to `https://ai.neuromeka.com/profile.html` as the homepage on Google Scholar, LinkedIn, GitHub, ORCID and in paper author footers; links from those profiles are what rank a personal page for a common name.
 
 ## Run locally
 
